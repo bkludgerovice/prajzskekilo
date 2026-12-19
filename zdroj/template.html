@@ -161,7 +161,7 @@ a{color:#e0c27a}a:hover{color:#f3dca3}
 <h2 class="goth" style="margin:8px 0 12px;font-size:64px;line-height:1">{{t.k2h}}</h2>
 <p style="margin:0 0 36px;font-size:21px;max-width:720px">{{t.k2p}}</p>
 <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px">
-<sc-for list="{{steps}}" as="s" hint-placeholder-count="8">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="9">
 <button class="chip" onClick="{{s.pick}}" style="{{s.style}}">{{s.date}}</button>
 </sc-for>
 </div>
@@ -204,7 +204,7 @@ a{color:#e0c27a}a:hover{color:#f3dca3}
 <div style="position:absolute;left:30px;right:30px;top:86px;height:10px;border-radius:5px;background:#3d6f8f" aria-hidden="true"></div>
 <p style="position:absolute;right:30px;top:100px;margin:0;font-size:15px;font-style:italic;color:#7fa6bf">{{t.river}}</p>
 <div style="display:grid;grid-template-columns:repeat(8, minmax(0, 1fr));gap:8px;position:relative">
-<sc-for list="{{pillars}}" as="p" hint-placeholder-count="8">
+<sc-for list="{{pillars}}" as="p" hint-placeholder-count="9">
 <button class="pill" onClick="{{p.pick}}" aria-label="{{p.aria}}" style="display:flex;flex-direction:column;align-items:center;color:#efe3c6">
 <span style="{{p.postStyle}}">{{p.num}}</span>
 <span style="margin-top:30px;font-size:17px;font-weight:600;text-align:center;line-height:1.2">{{p.place}}</span>

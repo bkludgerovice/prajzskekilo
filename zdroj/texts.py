@@ -248,3 +248,9 @@ T['en'].update(mapOldH='Speciale Delineation (1782):', mapOldTr='“A special de
 T['cs'].update(footArms='Za podpory obcí')
 T['pl'].update(footArms='Przy wsparciu gmin')
 T['en'].update(footArms='Supported by the municipalities of')
+
+# 27. 6. 1742 – slavnostní vyhlášení míru ve Vratislavi (Jachmann, Den erwünschten Friedens-Schall, 1742, s. 9 a titul)
+STEPS['cs'].insert(1, ('27. 6. 1742','Vratislav','Mír vytroubený na trhu','Předběžný mír je ve Vratislavi slavnostně vyhlášen. Trubači ho ohlašují na trhu a v ulicích města.','„… allhier den 27. Junii solenniter ausgeblasenen Friedens“ Míru, který zde byl 27. června slavnostně vytroubený. (kázání G. Jachmanna, 1742)'))
+STEPS['pl'].insert(1, ('27.06.1742','Wrocław','Pokój odtrąbiony na rynku','Pokój preliminaryjny zostaje uroczyście ogłoszony we Wrocławiu. Trębacze obwieszczają go na rynku i na ulicach miasta.','„… allhier den 27. Junii solenniter ausgeblasenen Friedens” Pokoju, który tu 27 czerwca uroczyście odtrąbiono. (kazanie G. Jachmanna, 1742)'))
+STEPS['en'].insert(1, ('27 Jun 1742','Breslau','Peace sounded in the market square','The preliminary peace is solemnly proclaimed in Breslau. Trumpeters announce it in the market square and the streets of the city.','“… allhier den 27. Junii solenniter ausgeblasenen Friedens” The peace solemnly sounded here on 27 June. (sermon by G. Jachmann, 1742)'))
+STEP_EXTRA.insert(1, ('big','27. 6.'))
