@@ -21,6 +21,11 @@ a{color:#e0c27a}a:hover{color:#f3dca3}
 .pill:hover{transform:translateY(-4px)}
 .wrap{max-width:1200px;margin:0 auto;padding:0 32px;box-sizing:border-box}
 @media (prefers-reduced-motion: reduce){.chip,.pill{transition:none}}
+@keyframes stampIn{0%{transform:scale(2.6) rotate(-30deg);opacity:0}60%{transform:scale(.92) rotate(-8deg);opacity:1}100%{transform:scale(1) rotate(-12deg);opacity:1}}
+.stamp{animation:stampIn .45s cubic-bezier(.3,1.4,.6,1) both;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+@keyframes unroll{0%{clip-path:inset(0 0 100% 0);opacity:.4}100%{clip-path:inset(0 0 0 0);opacity:1}}
+.decree{animation:unroll .7s ease-out .25s both}
+@media (prefers-reduced-motion: reduce){.stamp,.decree{animation:none}}
 .arm{transition:transform .15s}.arm:hover{transform:translateY(-3px) rotate(-1deg)}
 </style>
 </helmet>
@@ -273,7 +278,7 @@ a{color:#e0c27a}a:hover{color:#f3dca3}
 <p style="margin:0 0 22px;font-size:18px;color:#bfae8a;text-align:center">{{t.pickHint}}</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:24px;max-width:760px;margin:0 auto">
 <button class="pill" onClick="{{pickP}}" aria-pressed="{{isP}}" style="{{cardP}}">
-<img src="/_blob/cb02e58c6dccfc91a41337113e435c5c" alt="Fridrich II." style="width:100%;aspect-ratio:4/5;object-fit:cover;display:block;filter:sepia(.25)">
+<span style="display:block;position:relative"><img src="/_blob/cb02e58c6dccfc91a41337113e435c5c" alt="Fridrich II." style="width:100%;aspect-ratio:4/5;object-fit:cover;display:block;filter:sepia(.25)"><sc-if value="{{isP}}" hint-placeholder-val="{{false}}"><img class="stamp" src="/_blob/bbb8964a52d42c01ea25a84643a46152" alt="" style="position:absolute;right:16px;bottom:16px;width:130px;height:130px"></sc-if></span>
 <span style="display:block;padding:20px 22px 24px;text-align:left">
 <span style="display:flex;align-items:center;gap:14px"><img src="/_blob/94627f99185075f32ce94c4d9c2a47f4" alt="" style="width:52px;height:59px;flex:none"><span class="goth" style="display:block;font-size:40px;line-height:1">{{t.cardPname}}</span></span>
 <span style="display:block;margin-top:4px;font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:#bfb8a6">{{t.cardPsub}}</span>
@@ -282,7 +287,7 @@ a{color:#e0c27a}a:hover{color:#f3dca3}
 </span>
 </button>
 <button class="pill" onClick="{{pickR}}" aria-pressed="{{isR}}" style="{{cardR}}">
-<img src="/_blob/8de3ee839b8d0f7f0936d683ba80c7e2" alt="Marie Terezie" style="width:100%;aspect-ratio:4/5;object-fit:cover;display:block;filter:sepia(.25)">
+<span style="display:block;position:relative"><img src="/_blob/8de3ee839b8d0f7f0936d683ba80c7e2" alt="Marie Terezie" style="width:100%;aspect-ratio:4/5;object-fit:cover;display:block;filter:sepia(.25)"><sc-if value="{{isR}}" hint-placeholder-val="{{false}}"><img class="stamp" src="/_blob/ebd70665c0f8c265e58b6094d2f7155f" alt="" style="position:absolute;right:16px;bottom:16px;width:130px;height:130px"></sc-if></span>
 <span style="display:block;padding:20px 22px 24px;text-align:left">
 <span style="display:flex;align-items:center;gap:14px"><img src="/_blob/97ee4317dd524172e0f85ab42c10230d" alt="" style="width:52px;height:59px;flex:none"><span class="goth" style="display:block;font-size:40px;line-height:1">{{t.cardRname}}</span></span>
 <span style="display:block;margin-top:4px;font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:#f0c9bd">{{t.cardRsub}}</span>
@@ -291,6 +296,19 @@ a{color:#e0c27a}a:hover{color:#f3dca3}
 </span>
 </button>
 </div>
+<sc-if value="{{decOn}}" hint-placeholder-val="{{false}}">
+<div class="paper decree" style="position:relative;max-width:640px;margin:40px auto 0;padding:40px 44px 36px;box-sizing:border-box;color:#2a2118;border:1px solid #b89c6a;box-shadow:0 20px 50px rgba(0,0,0,.55);text-align:center">
+<p style="margin:0;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:#7a5a2a">{{decEy}}</p>
+<p class="goth" style="margin:6px 0 16px;font-size:46px;line-height:1.05;color:{{accentOnPaper}}">{{t.decH}}</p>
+<p style="margin:0 0 12px;font-size:20px;line-height:1.55">{{decP1}}</p>
+<p class="goth" style="margin:0 0 4px;font-size:36px;line-height:1.1;color:{{accentOnPaper}}">{{decName}}</p>
+<sc-if value="{{decNoName}}" hint-placeholder-val="{{false}}"><p style="margin:0 0 4px;font-size:15px;font-style:italic;color:#7a5a2a"><a href="#glejt" style="color:#7a5a2a">{{t.decNoName}}</a></p></sc-if>
+<p style="margin:12px 0 18px;font-size:20px;line-height:1.55">{{decP2}}</p>
+<p style="margin:0;padding-right:96px;text-align:left;font-size:17px;font-style:italic;color:#5a4a34">{{decSign}}<br>{{t.decDate}}</p>
+<img src="{{decSeal}}" alt="" style="position:absolute;right:30px;bottom:96px;width:104px;height:104px;transform:rotate(-10deg)">
+<div style="margin-top:34px"><a href="https://www.bkludgerovice.cz/prajzske-kilo/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;background:#2a2118;color:#efe3c6;text-decoration:none;font-size:20px;font-weight:600">{{t.decCta}}</a></div>
+</div>
+</sc-if>
 <p style="margin:14px auto 44px;font-size:14px;color:#8f8068;text-align:center;max-width:980px">{{t.portrCap}}</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:18px;margin-bottom:36px">
 <div style="border:1px solid #3a3025;border-radius:6px;padding:24px;background:#1d1812"><p class="goth" style="margin:0 0 6px;font-size:40px;color:#c9a24a">I.</p><p style="margin:0;font-size:20px;line-height:1.5">{{t.r1}}</p></div>
@@ -523,6 +541,8 @@ class Component extends DCLogic {
       sideLine: side === '' ? t.sideNone : isP ? t.sideP : t.sideR,
       chipP: chip(isP, '#e8e2d0', '#1a140d'), chipR: chip(isR, '#b3261e', '#fff'),
       pickP: function () { self.setState({ side: 'prusko' }); }, pickR: function () { self.setState({ side: 'rakousko' }); },
+      decOn: isP || isR, decEy: isP ? t.decEyP : t.decEyR, decP1: isP ? t.decP1P : t.decP1R, decP2: isP ? t.decP2P : t.decP2R, decSign: isP ? t.decSignP : t.decSignR,
+      decName: nm || '_______________', decNoName: !nm, decSeal: isP ? '/_blob/bbb8964a52d42c01ea25a84643a46152' : '/_blob/ebd70665c0f8c265e58b6094d2f7155f',
       cardP: card(isP, 'background:#1f1b17;color:#efe3c6;border:1px solid #4a4237'), cardR: card(isR, 'background:#7d1f19;color:#fbeee0;border:1px solid #a8453c'),
       tagP: tag(isP), tagR: tag(isR), tagPText: isP ? t.chosen : t.choose, tagRText: isR ? t.chosen : t.choose,
       steps: stepsV, cur: cur,

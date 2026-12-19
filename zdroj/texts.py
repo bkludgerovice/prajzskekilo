@@ -258,3 +258,25 @@ STEP_EXTRA.insert(1, ('big','27. 6.'))
 T['cs'].update(mapOldShort='Celá mapa')
 T['pl'].update(mapOldShort='Cała mapa')
 T['en'].update(mapOldShort='Full map')
+
+T['cs'].update(decH='Dekret', decEyP='Jeho Veličenstvo král pruský', decEyR='Její Veličenstvo královna uherská a česká',
+ decP1P='My, Fridrich II., z Boží milosti král pruský, tímto přijímáme do své hraniční komise:',
+ decP1R='My, Marie Terezie, z Boží milosti královna uherská a česká, arcivévodkyně rakouská, tímto přijímáme do své hraniční komise:',
+ decP2P='Ať vytyčí hranici rychleji než lidé Marie Terezie. Vítězí strana s rychlejším mediánem cílových časů, proto počítáme s každým, kdo doběhne.',
+ decP2R='Ať ubrání hranici a doběhne rychleji než lidé pruského krále. Vítězí strana s rychlejším mediánem cílových časů, proto počítáme s každým, kdo doběhne.',
+ decSignP='Fridrich', decSignR='Marie Terezie', decDate='Dáno v Ludgeřovicích, léta Páně 2027',
+ decNoName='Své jméno napiš do glejtu níže a objeví se tu.', decCta='Potvrdit službu přihláškou')
+T['pl'].update(decH='Dekret', decEyP='Jego Królewska Mość król pruski', decEyR='Jej Królewska Mość królowa węgierska i czeska',
+ decP1P='My, Fryderyk II, z Bożej łaski król pruski, niniejszym przyjmujemy do naszej komisji granicznej:',
+ decP1R='My, Maria Teresa, z Bożej łaski królowa węgierska i czeska, arcyksiężna austriacka, niniejszym przyjmujemy do naszej komisji granicznej:',
+ decP2P='Niech wytyczy granicę szybciej niż ludzie Marii Teresy. Wygrywa strona z szybszą medianą czasów na mecie, dlatego liczymy na każdego, kto dobiegnie.',
+ decP2R='Niech obroni granicę i dobiegnie szybciej niż ludzie króla pruskiego. Wygrywa strona z szybszą medianą czasów na mecie, dlatego liczymy na każdego, kto dobiegnie.',
+ decSignP='Fryderyk', decSignR='Maria Teresa', decDate='Dano w Ludgeřovicach, roku Pańskiego 2027',
+ decNoName='Wpisz swoje imię w glejcie poniżej, a pojawi się tutaj.', decCta='Potwierdź służbę zgłoszeniem')
+T['en'].update(decH='Decree', decEyP='His Majesty the King of Prussia', decEyR='Her Majesty the Queen of Hungary and Bohemia',
+ decP1P='We, Frederick II, by the grace of God King of Prussia, hereby admit to Our boundary commission:',
+ decP1R='We, Maria Theresa, by the grace of God Queen of Hungary and Bohemia, Archduchess of Austria, hereby admit to Our boundary commission:',
+ decP2P='May they mark the border faster than Maria Theresa’s people. The side with the faster median finish time wins, so every finisher counts.',
+ decP2R='May they hold the border and finish faster than the King of Prussia’s people. The side with the faster median finish time wins, so every finisher counts.',
+ decSignP='Frederick', decSignR='Maria Theresa', decDate='Given at Ludgeřovice, in the year of our Lord 2027',
+ decNoName='Write your name in the safe-conduct below and it will appear here.', decCta='Confirm your service: enter the race')
