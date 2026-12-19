@@ -1,7 +1,7 @@
 import json, re, sys
 sys.path.insert(0,'.')
 from texts import T, STEPS, STEP_EXTRA, STEP_CAP, PIL, QUIZ, PARTS
-IMG={'kazani':'/_blob/08247da6ed30d20f5ee95ce3e801f52d','hlucin':'/_blob/15ef90563e45b26e1291b56ffdab54e7'}
+IMG={'smlouva':'/_blob/0c5bacb9a44c4af599250c6ad4aa78c6','kazani':'/_blob/08247da6ed30d20f5ee95ce3e801f52d','hlucin':'/_blob/15ef90563e45b26e1291b56ffdab54e7'}
 D={}
 tpl=open('template.html').read()
 keys=set(re.findall(r'\{\{t\.(\w+)\}\}',tpl))

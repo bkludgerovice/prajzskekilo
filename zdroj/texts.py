@@ -287,3 +287,9 @@ T['pl'].update(k2intro='Komisja graniczna była grupą urzędników obu władcó
  k2you='W 2027 roku komisją graniczną jesteście wy, biegacze. Waszym zadaniem jest wytyczyć granicę swoim biegiem.')
 T['en'].update(k2intro='The boundary commission was a group of officials sent by both rulers. Under Article XV of the peace treaty it was to put the border in Upper Silesia in order. Nüßler, Schubart and Rehdantz served the King of Prussia; Dorsch, Skrbenský, Halama, Frobel and Berezko served Maria Theresa. In the autumn of 1742 they rode the border from the Vistula to Glatz and marked it with numbered wooden posts.',
  k2you='In 2027, you runners are the boundary commission. Your task is to mark the border with your run.')
+
+# 28. 7. 1742: titulní strana tisku smlouvy (DHM Berlin, CC BY-NC-ND 4.0)
+STEP_EXTRA[3] = ('img','smlouva')
+STEP_CAP['cs']['smlouva']='Definitif-Friedens-Tractat, tisk J. J. Korna, Vratislav 1742. Foto: Deutsches Historisches Museum, Berlín, inv. č. R 57/258.9, licence CC BY-NC-ND 4.0'
+STEP_CAP['pl']['smlouva']='Definitif-Friedens-Tractat, druk J. J. Korna, Wrocław 1742. Fot.: Deutsches Historisches Museum, Berlin, nr inw. R 57/258.9, licencja CC BY-NC-ND 4.0'
+STEP_CAP['en']['smlouva']='Definitif-Friedens-Tractat, printed by J. J. Korn, Breslau 1742. Photo: Deutsches Historisches Museum, Berlin, inv. no. R 57/258.9, licence CC BY-NC-ND 4.0'
