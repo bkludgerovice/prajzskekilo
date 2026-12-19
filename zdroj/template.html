@@ -347,6 +347,15 @@ a{color:#e0c27a}a:hover{color:#f3dca3}
 <p style="margin:16px 0 0;font-size:19px;line-height:1.5;color:#e4d6b4">{{t.simLegend}} {{t.simP}}: <strong>{{medPText}}</strong> · {{t.simR}}: <strong>{{medRText}}</strong>. <span style="color:#fff">{{simWinner}}</span></p>
 <p style="margin:6px 0 0;font-size:15px;color:#a8977a">{{t.simFake}}</p>
 </div>
+<div style="max-width:900px;margin:0 auto 64px;border:1px solid #3a3025;border-radius:6px;padding:28px;background:#1d1812">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px"><h3 class="goth" style="margin:0;font-size:34px">{{t.liveH}}</h3><span style="font-size:15px;color:#a8977a">{{liveNote}}</span></div>
+<div style="display:flex;height:56px;border-radius:6px;overflow:hidden;border:1px solid #6b5a40">
+<div style="{{livePStyle}}"><span>{{livePN}}</span></div>
+<div style="{{liveRStyle}}"><span>{{liveRN}}</span></div>
+</div>
+<div style="display:flex;justify-content:space-between;margin-top:10px;font-size:18px"><span style="color:#f3dca3;font-weight:600">{{t.simP}}</span><span style="color:#e9877d;font-weight:600">{{t.simR}}</span></div>
+<p style="margin:12px 0 0;font-size:17px;line-height:1.5;color:#e4d6b4">{{liveText}}</p>
+</div>
 <div style="max-width:900px;margin:0 auto">
 <h3 class="goth" style="margin:0 0 6px;font-size:40px;text-align:center">{{t.quizH}}</h3>
 <p style="margin:0 0 26px;font-size:20px;color:#e4d6b4;text-align:center">{{t.quizP}}</p>
@@ -518,9 +527,15 @@ __MAPSVG__
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":__H__}}'>
 var I18N = __I18N__;
+var LIVE_URL = 'https://eshop.bkludgerovice.cz/registrace/prajzske-kilo-2027/strany';
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { lang: 'cs', side: '', step: 0, pil: 3, qi: 0, score: 0, part: 0, name: '', seed: 7, viewer: false }; }
-  componentDidMount() { this.bindViewer(); var self = this; if (!this._tick) this._tick = setInterval(function () { var c = self.countdown(); ['d','h','m','s'].forEach(function (k) { document.querySelectorAll('[data-cd="' + k + '"]').forEach(function (e) { e.textContent = c[k]; }); }); }, 1000); }
+  constructor(p) { super(p); this.state = { lang: 'cs', side: '', step: 0, pil: 3, qi: 0, score: 0, part: 0, name: '', seed: 7, viewer: false, live: null }; }
+  componentDidMount() { this.bindViewer(); var self = this; this.loadLive(); if (!this._tick) this._tick = setInterval(function () { var c = self.countdown(); ['d','h','m','s'].forEach(function (k) { document.querySelectorAll('[data-cd="' + k + '"]').forEach(function (e) { e.textContent = c[k]; }); }); }, 1000); }
+  loadLive() {
+    var self = this; if (this._liveAt && Date.now() - this._liveAt < 55000) return; this._liveAt = Date.now();
+    try { fetch(LIVE_URL, { mode: 'cors' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d && d.strany) self.setState({ live: { p: d.strany.prusko || 0, r: d.strany.rakousko || 0 } }); }).catch(function () {}); } catch (e) {}
+    if (!this._liveT) this._liveT = setInterval(function () { self.loadLive(); }, 120000);
+  }
   saveDecree(o) {
     var W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; var g = c.getContext('2d');
     function img(src) { return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = src; }); }
@@ -581,6 +596,19 @@ class Component extends DCLogic {
     var st = this.state, self = this, side = st.side, lang = st.lang;
     var D = I18N[lang], t = D.t;
     var isP = side === 'prusko', isR = side === 'rakousko';
+    var liveV = (function () {
+      var L = st.live, tot = L ? L.p + L.r : 0, pp = tot ? Math.round(L.p * 1000 / tot) / 10 : 50;
+      if (pp > 0 && pp < 12) pp = 12; if (pp < 100 && pp > 88) pp = 88;
+      if (tot === 0) pp = 50;
+      var base = 'display:flex;align-items:center;font-size:22px;font-weight:700;transition:width .8s;';
+      return {
+        pn: tot ? String(L.p) : '?', rn: tot ? String(L.r) : '?',
+        ps: base + 'width:' + pp + '%;justify-content:flex-start;padding-left:16px;background:#0d0b09;color:#f3dca3' + (tot ? '' : ';opacity:.55'),
+        rs: base + 'width:' + (100 - pp) + '%;justify-content:flex-end;padding-right:16px;background:#b3261e;color:#fff' + (tot ? '' : ';opacity:.55'),
+        text: !tot ? t.liveWait : L.p > L.r ? t.liveLeadP : L.r > L.p ? t.liveLeadR : t.liveTie,
+        note: tot ? t.liveNote.replace('{n}', tot) : ''
+      };
+    })();
     var accent = isP ? '#e8e2d0' : isR ? '#b3261e' : '#c9a24a';
     var accentInk = isR ? '#fff' : '#1a140d';
     var chip = function (on, bg, ink) { return 'display:inline-flex;align-items:center;gap:10px;width:200px;min-height:64px;box-sizing:border-box;border-radius:14px;padding:8px 14px 8px 10px;' + (on ? 'border:1px solid ' + bg + ';background:' + bg + ';color:' + ink : 'border:1px solid #6b5a40;background:transparent;color:#efe3c6'); };
@@ -640,6 +668,7 @@ class Component extends DCLogic {
       resultBox: 'text-align:center;border-radius:6px;padding:44px;' + (isP ? 'background:#1f1b17;color:#efe3c6;border:1px solid #e8e2d0' : 'background:#7d1f19;color:#fbeee0;border:1px solid #e9a397'),
       restart: function () { self.setState({ qi: 0, score: 0 }); },
       simP: tp.map(dot('#e8e2d0')), simR: tr.map(dot('#b3261e')),
+      livePN: liveV.pn, liveRN: liveV.rn, livePStyle: liveV.ps, liveRStyle: liveV.rs, liveText: liveV.text, liveNote: liveV.note,
       medPStyle: medStyle(medP, '#f3dca3'), medRStyle: medStyle(medR, '#ffb3a8'),
       medPText: hm(medP), medRText: hm(medR),
       simWinner: medP < medR ? t.winP : medP > medR ? t.winR : t.draw,
