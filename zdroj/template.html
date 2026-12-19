@@ -140,7 +140,7 @@ a{color:#e0c27a}a:hover{color:#f3dca3}
 <p style="margin:0 0 14px;font-size:21px;line-height:1.6">{{t.k1p4}}</p>
 <div style="margin:20px 0 22px;display:flex;flex-direction:column;gap:10px" aria-hidden="true">
 <div style="display:flex;align-items:center;gap:12px"><div style="width:100%;max-width:356px;height:30px;background:#1c1a18;border-radius:3px"></div><span style="font-size:18px;white-space:nowrap">{{t.bar1}}</span></div>
-<div style="display:flex;align-items:center;gap:12px"><div style="width:60%;max-width:214px;height:30px;background:#b3302a;border-radius:3px"></div><span style="font-size:18px;white-space:nowrap">{{t.bar2}}</span></div>
+<div style="display:flex;align-items:center;gap:12px"><div style="width:60%;max-width:214px;height:30px;background:#b3261e;border-radius:3px"></div><span style="font-size:18px;white-space:nowrap">{{t.bar2}}</span></div>
 </div>
 <p style="margin:0 0 14px;font-size:21px;line-height:1.6">{{t.k1p5}}</p>
 <h3 class="goth" style="margin:34px 0 10px;font-size:34px;line-height:1.1">{{t.k1h5}}</h3>
@@ -384,9 +384,9 @@ a{color:#e0c27a}a:hover{color:#f3dca3}
 __MAPSVG__
 </figure>
 <div style="display:flex;flex-wrap:wrap;gap:22px;align-items:center;margin-top:18px;font-size:17px">
-<span style="display:inline-flex;align-items:center;gap:8px"><svg width="40" height="10" aria-hidden="true"><line x1="2" y1="5" x2="38" y2="5" stroke="#9d241c" stroke-width="6" stroke-dasharray="2 9" stroke-linecap="round"/></svg>{{t.mapL1}}</span>
-<span style="display:inline-flex;align-items:center;gap:8px"><svg width="40" height="10" aria-hidden="true"><line x1="0" y1="5" x2="40" y2="5" stroke="#1a1a1a" stroke-width="5" stroke-dasharray="8 8"/><line x1="0" y1="5" x2="40" y2="5" stroke="#9d241c" stroke-width="5" stroke-dasharray="8 8" stroke-dashoffset="8"/></svg>{{t.mapL2}}</span>
-<span style="display:inline-flex;align-items:center;gap:8px"><svg width="14" height="26" aria-hidden="true"><rect x="3" y="4" width="8" height="22" fill="#5a3b1e"/><rect x="0" y="0" width="14" height="6" fill="#1a1a1a"/><rect x="0" y="6" width="14" height="4" fill="#9d241c"/></svg>{{t.mapL3}}</span>
+<span style="display:inline-flex;align-items:center;gap:8px"><svg width="40" height="10" aria-hidden="true"><line x1="2" y1="5" x2="38" y2="5" stroke="#b3261e" stroke-width="6" stroke-dasharray="2 9" stroke-linecap="round"/></svg>{{t.mapL1}}</span>
+<span style="display:inline-flex;align-items:center;gap:8px"><svg width="40" height="10" aria-hidden="true"><line x1="0" y1="5" x2="40" y2="5" stroke="#1a1a1a" stroke-width="5" stroke-dasharray="8 8"/><line x1="0" y1="5" x2="40" y2="5" stroke="#b3261e" stroke-width="5" stroke-dasharray="8 8" stroke-dashoffset="8"/></svg>{{t.mapL2}}</span>
+<span style="display:inline-flex;align-items:center;gap:8px"><svg width="14" height="26" aria-hidden="true"><rect x="3" y="4" width="8" height="22" fill="#5a3b1e"/><rect x="0" y="0" width="14" height="6" fill="#1a1a1a"/><rect x="0" y="6" width="14" height="4" fill="#b3261e"/></svg>{{t.mapL3}}</span>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:20px">
 <a href="https://mapy.com/s/dolarahaco" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;background:#2a2118;color:#efe3c6;text-decoration:none;font-size:20px;font-weight:600">{{t.mapLink}}</a>
@@ -452,7 +452,7 @@ class Component extends DCLogic {
     var st = this.state, self = this, side = st.side, lang = st.lang;
     var D = I18N[lang], t = D.t;
     var isP = side === 'prusko', isR = side === 'rakousko';
-    var accent = isP ? '#e8e2d0' : isR ? '#c8372d' : '#c9a24a';
+    var accent = isP ? '#e8e2d0' : isR ? '#b3261e' : '#c9a24a';
     var accentInk = isR ? '#fff' : '#1a140d';
     var chip = function (on, bg, ink) { return 'display:inline-flex;align-items:center;gap:10px;width:200px;min-height:64px;box-sizing:border-box;border-radius:14px;padding:8px 14px 8px 10px;' + (on ? 'border:1px solid ' + bg + ';background:' + bg + ';color:' + ink : 'border:1px solid #6b5a40;background:transparent;color:#efe3c6'); };
     var langs = [['cs','CZ','Čeština'],['pl','PL','Polski'],['en','EN','English']].map(function (l) { var on = l[0] === lang; return { code: l[1], name: l[2], on: on, cz: l[0] === 'cs', pl: l[0] === 'pl', en: l[0] === 'en', pick: function () { self.setState({ lang: l[0] }); }, style: 'display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;' + (on ? 'border:1px solid #c9a24a;background:#2a2117;color:#f3dca3' : 'border:1px solid transparent;background:transparent;color:#bfae8a') }; });
@@ -462,7 +462,7 @@ class Component extends DCLogic {
     var cur = { date: c.date, place: c.place, title: c.title, text: c.text, quote: c.quote || '', img: c.img || '', cap: c.cap || '', big: c.big || '' };
     var pillarsV = D.pillars.map(function (p, i) {
       var on = i === st.pil;
-      var bg = p.who === 'r' ? '#c8372d' : p.who === 'both' ? 'linear-gradient(90deg,#141414 50%,#c8372d 50%)' : p.who === 'p' ? '#141414' : '#c9a24a';
+      var bg = p.who === 'r' ? '#b3261e' : p.who === 'both' ? 'linear-gradient(90deg,#141414 50%,#b3261e 50%)' : p.who === 'p' ? '#141414' : '#c9a24a';
       var ink = p.who === '' ? '#1a140d' : '#e0c27a';
       return { num: p.who === 'both' ? 'LIII · XLIX' : p.num, place: p.place, aria: p.title + ', ' + p.place, pick: function () { self.setState({ pil: i }); },
         postStyle: 'display:flex;align-items:flex-start;justify-content:center;width:' + (p.who === 'both' ? 92 : 64) + 'px;height:96px;padding-top:12px;box-sizing:border-box;background:' + bg + ';color:' + ink + ';font-weight:600;font-size:16px;border:2px solid ' + (on ? '#f3dca3' : '#3a3025') + ';box-shadow:' + (on ? '0 0 0 4px rgba(243,220,163,.35)' : 'none') + ';border-radius:4px 4px 0 0' };
@@ -492,7 +492,7 @@ class Component extends DCLogic {
       accentOnPaper: isR ? '#a32a22' : isP ? '#1a1a1a' : '#8a6a2e',
       isP: isP, isR: isR,
       sideLine: side === '' ? t.sideNone : isP ? t.sideP : t.sideR,
-      chipP: chip(isP, '#e8e2d0', '#1a140d'), chipR: chip(isR, '#c8372d', '#fff'),
+      chipP: chip(isP, '#e8e2d0', '#1a140d'), chipR: chip(isR, '#b3261e', '#fff'),
       pickP: function () { self.setState({ side: 'prusko' }); }, pickR: function () { self.setState({ side: 'rakousko' }); },
       cardP: card(isP, 'background:#1f1b17;color:#efe3c6;border:1px solid #4a4237'), cardR: card(isR, 'background:#7d1f19;color:#fbeee0;border:1px solid #a8453c'),
       tagP: tag(isP), tagR: tag(isR), tagPText: isP ? t.chosen : t.choose, tagRText: isR ? t.chosen : t.choose,
@@ -505,7 +505,7 @@ class Component extends DCLogic {
       resultImg: isP ? '/_blob/bbb8964a52d42c01ea25a84643a46152' : '/_blob/ebd70665c0f8c265e58b6094d2f7155f',
       resultBox: 'text-align:center;border-radius:6px;padding:44px;' + (isP ? 'background:#1f1b17;color:#efe3c6;border:1px solid #e8e2d0' : 'background:#7d1f19;color:#fbeee0;border:1px solid #e9a397'),
       restart: function () { self.setState({ qi: 0, score: 0 }); },
-      simP: tp.map(dot('#e8e2d0')), simR: tr.map(dot('#c8372d')),
+      simP: tp.map(dot('#e8e2d0')), simR: tr.map(dot('#b3261e')),
       medPStyle: medStyle(medP, '#f3dca3'), medRStyle: medStyle(medR, '#ffb3a8'),
       medPText: hm(medP), medRText: hm(medR),
       simWinner: medP < medR ? t.winP : medP > medR ? t.winR : t.draw,

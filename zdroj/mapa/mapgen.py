@@ -44,7 +44,7 @@ places=[ # x,y (big px), name, german, size, anchor
 ]
 posts=[ # x,y big px, numeral, side color
 (1175,1040,'LII','#1a1a1a'),(1128,1008,'LIII · XLIX','#1a1a1a'),(1072,955,'LIV','#1a1a1a'),(1005,900,'LV','#1a1a1a'),(940,872,'LVI','#1a1a1a'),(810,858,'LVII','#1a1a1a'),(640,805,'LVIII','#1a1a1a')]
-ink='#3b2a18'; red='#9d241c'
+ink='#3b2a18'; red='#b3261e'
 o=[]
 o.append(f'<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa trasy Prajzského kila" style="display:block;width:100%;height:auto">')
 o.append('<defs><filter id="mrough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>'
