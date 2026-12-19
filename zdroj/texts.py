@@ -280,3 +280,10 @@ T['en'].update(decH='Decree', decEyP='His Majesty the King of Prussia', decEyR='
  decP2R='May they hold the border and finish faster than the King of Prussia’s people. The side with the faster median finish time wins, so every finisher counts.',
  decSignP='Frederick', decSignR='Maria Theresa', decDate='Given at Ludgeřovice, in the year of our Lord 2027',
  decNoName='Write your name in the safe-conduct below and it will appear here.', decCta='Confirm your service: enter the race')
+
+T['cs'].update(k2intro='Hraniční komise byla skupina úředníků obou panovníků. Podle XV. článku mírové smlouvy měla hranici v Horním Slezsku uvést do pořádku. Za pruského krále v ní byli Nüßler, Schubart a Rehdantz, za Marii Terezii Dorsch, Skrbenský, Halama, Frobel a Berezko. Na podzim 1742 projeli hranici od Visly až ke Kladsku a vyznačili ji očíslovanými dřevěnými sloupy.',
+ k2you='V roce 2027 jste hraniční komisí vy, běžci. Vaším úkolem je vytyčit hranici svým během.')
+T['pl'].update(k2intro='Komisja graniczna była grupą urzędników obu władców. Zgodnie z artykułem XV traktatu pokojowego miała uporządkować granicę na Górnym Śląsku. Ze strony króla pruskiego zasiadali w niej Nüßler, Schubart i Rehdantz, ze strony Marii Teresy Dorsch, Skrbenský, Halama, Frobel i Berezko. Jesienią 1742 roku przejechali granicę od Wisły aż po Kłodzko i oznaczyli ją numerowanymi drewnianymi słupami.',
+ k2you='W 2027 roku komisją graniczną jesteście wy, biegacze. Waszym zadaniem jest wytyczyć granicę swoim biegiem.')
+T['en'].update(k2intro='The boundary commission was a group of officials sent by both rulers. Under Article XV of the peace treaty it was to put the border in Upper Silesia in order. Nüßler, Schubart and Rehdantz served the King of Prussia; Dorsch, Skrbenský, Halama, Frobel and Berezko served Maria Theresa. In the autumn of 1742 they rode the border from the Vistula to Glatz and marked it with numbered wooden posts.',
+ k2you='In 2027, you runners are the boundary commission. Your task is to mark the border with your run.')
