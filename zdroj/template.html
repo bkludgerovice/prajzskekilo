@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Prajzské kilo – závod na hranicích dějin</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700&amp;family=EB+Garamond:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#15110c}
+a{color:#e0c27a}a:hover{color:#f3dca3}
+.goth{font-family:'Grenze Gotisch',serif;font-weight:700;letter-spacing:.01em}
+.paper{background-color:#efe3c6;background-image:url(/_blob/8bdcfa16ba91f74736e77aba5bc89592);background-size:620px auto}
+.chip{cursor:pointer;font:inherit;border-radius:999px;min-height:44px;padding:0 20px;transition:transform .15s}
+.chip:hover{transform:translateY(-2px)}
+.pill{cursor:pointer;font:inherit;border:none;background:none;padding:0;transition:transform .15s}
+.pill:hover{transform:translateY(-4px)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+@media (prefers-reduced-motion: reduce){.chip,.pill{transition:none}}
+</style>
+</helmet>
+<div style="font-family:'EB Garamond',Georgia,serif;color:#efe3c6;background:#15110c;min-height:100vh">
+
+<!-- HLAVIČKA -->
+<header style="border-bottom:1px solid #3a3025">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-top:12px;padding-bottom:12px">
+<a href="https://www.bkludgerovice.cz/prajzske-kilo/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;text-decoration:none">
+<img src="/_blob/3eb5f43aeebdc675b76a10e26dc6ba17" alt="Prajzské kilo" style="width:44px;height:44px;border-radius:50%">
+<span class="goth" style="font-size:26px;color:#efe3c6">Prajzské kilo</span>
+</a>
+<nav style="display:flex;flex-wrap:wrap;align-items:center;gap:18px;font-size:17px">
+<a href="#proc">{{t.navProc}}</a>
+<a href="#pribeh">{{t.navKomise}}</a>
+<a href="#trat">{{t.navTrat}}</a>
+<a href="#strana">{{t.navStrana}}</a>
+<a href="#sloup">{{t.navSloup}}</a>
+<a href="#mapa">{{t.mapEy}}</a>
+<a href="#glejt">{{t.navGlejt}}</a>
+<a href="#zavod">{{t.navTrate}}</a>
+<a href="https://www.bkludgerovice.cz/prajzske-kilo/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:999px;background:#c9a24a;color:#1a140d;text-decoration:none;font-weight:600">{{t.navPrihl}}</a>
+<div style="display:flex;gap:4px" role="group" aria-label="Jazyk / Język / Language">
+<sc-for list="{{langs}}" as="L" hint-placeholder-count="3">
+<button class="chip" onClick="{{L.pick}}" aria-label="{{L.name}}" aria-pressed="{{L.on}}" style="{{L.style}}">
+<svg width="22" height="15" viewBox="0 0 30 20" aria-hidden="true" style="border-radius:2px;display:block">
+<sc-if value="{{L.cz}}" hint-placeholder-val="{{true}}"><rect width="30" height="10" fill="#fff"></rect><rect y="10" width="30" height="10" fill="#d7141a"></rect><path d="M0 0 L15 10 L0 20 Z" fill="#11457e"></path></sc-if>
+<sc-if value="{{L.pl}}" hint-placeholder-val="{{false}}"><rect width="30" height="10" fill="#fff"></rect><rect y="10" width="30" height="10" fill="#dc143c"></rect></sc-if>
+<sc-if value="{{L.en}}" hint-placeholder-val="{{false}}"><rect width="30" height="20" fill="#012169"></rect><path d="M0 0 L30 20 M30 0 L0 20" stroke="#fff" stroke-width="4"></path><path d="M0 0 L30 20 M30 0 L0 20" stroke="#c8102e" stroke-width="1.6"></path><path d="M15 0 V20 M0 10 H30" stroke="#fff" stroke-width="6"></path><path d="M15 0 V20 M0 10 H30" stroke="#c8102e" stroke-width="3.4"></path></sc-if>
+</svg>
+<span style="font-size:15px;font-weight:600">{{L.code}}</span>
+</button>
+</sc-for>
+</div>
+</nav>
+</div>
+</header>
+
+<!-- ÚVOD -->
+<section style="position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#2a2117 0%,#15110c 70%)">
+<div class="wrap" style="padding-top:80px;padding-bottom:72px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:999 1 560px;min-width:0">
+<p style="margin:0 0 18px;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:#c9a24a">{{t.heroEyebrow}}</p>
+<p style="margin:0 0 14px"><span style="display:inline-block;padding:6px 14px;border:1px solid #6b5a40;border-radius:999px;font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:#e4d6b4">{{t.heroBadge}}</span></p>
+<h1 class="goth" style="margin:0;font-size:92px;line-height:.95;color:#efe3c6">{{t.heroH1}}</h1>
+<p style="margin:28px 0 0;font-size:26px;line-height:1.45;max-width:660px;color:#e4d6b4">{{t.heroP}} <strong style="color:#fff">{{t.heroPStrong}}</strong></p>
+<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:36px">
+<a href="https://www.bkludgerovice.cz/prajzske-kilo/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:56px;padding:0 32px;border-radius:999px;background:{{accent}};color:{{accentInk}};text-decoration:none;font-size:21px;font-weight:600">{{t.heroCta}}</a>
+<a href="#zavod" style="display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:999px;border:1px solid #6b5a40;color:#efe3c6;text-decoration:none;font-size:20px">{{t.heroCta2}}</a>
+<a href="#proc" style="display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:999px;border:1px solid #6b5a40;color:#efe3c6;text-decoration:none;font-size:20px">{{t.heroCta3}}</a>
+</div>
+</div>
+<div style="flex:1 1 340px;display:flex;flex-direction:column;align-items:center;gap:16px">
+<a href="https://www.bkludgerovice.cz/prajzske-kilo/" target="_blank" rel="noopener" style="display:block"><img src="/_blob/05c5d21d69b0992fdecdec918d8e0030" alt="Prajzské kilo" style="width:360px;max-width:100%;height:auto"></a>
+<p style="margin:0;font-size:18px;color:#bfae8a;text-align:center;max-width:380px">{{sideLine}}</p>
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px">
+<button class="chip" onClick="{{pickP}}" aria-pressed="{{isP}}" style="{{chipP}}"><img src="/_blob/94627f99185075f32ce94c4d9c2a47f4" alt="" style="width:38px;height:43px"><span style="display:flex;flex-direction:column;align-items:flex-start;line-height:1.1"><span style="font-size:19px;font-weight:600">{{t.btnP}}</span><span style="font-size:14px;letter-spacing:.1em;text-transform:uppercase;opacity:.85">{{t.btnPc}}</span></span></button>
+<button class="chip" onClick="{{pickR}}" aria-pressed="{{isR}}" style="{{chipR}}"><img src="/_blob/97ee4317dd524172e0f85ab42c10230d" alt="" style="width:38px;height:43px"><span style="display:flex;flex-direction:column;align-items:flex-start;line-height:1.1"><span style="font-size:19px;font-weight:600">{{t.btnR}}</span><span style="font-size:14px;letter-spacing:.1em;text-transform:uppercase;opacity:.85">{{t.btnRc}}</span></span></button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ZÁVOD: TRATĚ -->
+<section id="zavod" style="background:#1d1812;border-top:1px solid #3a3025;border-bottom:1px solid #3a3025">
+<div class="wrap" style="padding-top:56px;padding-bottom:56px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px">
+<div>
+<p style="margin:0;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:#c9a24a">{{t.zavodEy}}</p>
+<h2 class="goth" style="margin:6px 0 0;font-size:52px;line-height:1">{{t.zavodH}}</h2>
+</div>
+<p style="margin:0;font-size:19px;color:#bfae8a;max-width:520px">{{t.zavodP}}</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:20px">
+<article style="background:#efe3c6;color:#2a2118;border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:6px">
+<p style="margin:0;font-size:16px;letter-spacing:.15em;text-transform:uppercase;color:#7a5a2a">{{t.t100k}}</p>
+<p style="margin:0;font-weight:600;font-size:72px;line-height:1">100 km</p>
+<p style="margin:0;font-size:20px">{{t.t100d}}</p>
+<p style="margin:8px 0 0;font-size:18px;color:#5a4a34">{{t.t100n}}</p>
+</article>
+<article style="background:#2a231b;border:1px solid #4a3d2c;border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:6px">
+<p style="margin:0;font-size:16px;letter-spacing:.15em;text-transform:uppercase;color:#c9a24a">{{t.t50k}}</p>
+<p style="margin:0;font-weight:600;font-size:72px;line-height:1">50 km</p>
+<p style="margin:0;font-size:20px">{{t.tSat}}</p>
+</article>
+<article style="background:#2a231b;border:1px solid #4a3d2c;border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:6px">
+<p style="margin:0;font-size:16px;letter-spacing:.15em;text-transform:uppercase;color:#c9a24a">{{t.t30k}}</p>
+<p style="margin:0;font-weight:600;font-size:72px;line-height:1">30 km</p>
+<p style="margin:0;font-size:20px">{{t.tSat}}</p>
+</article>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:28px;align-items:center">
+<a href="https://www.bkludgerovice.cz/prajzske-kilo/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;background:#c9a24a;color:#1a140d;text-decoration:none;font-size:20px;font-weight:600">{{t.zavodCta}}</a>
+<span style="font-size:18px;color:#bfae8a">{{t.zavodOrg}}</span>
+</div>
+</div>
+</section>
+
+<!-- I: PROČ HRANICE -->
+<section id="proc" class="paper" style="color:#2a2118;border-bottom:1px solid #c9b48a">
+<div class="wrap" style="padding-top:88px;padding-bottom:88px">
+<p style="margin:0;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:#7a5a2a">{{t.k1ey}}</p>
+<h2 class="goth" style="margin:8px 0 18px;font-size:64px;line-height:1">{{t.k1h}}</h2>
+<p style="margin:0 0 8px;font-size:25px;line-height:1.5;max-width:860px">{{t.k1lead}}</p>
+<div style="display:flex;flex-wrap:wrap;gap:56px;margin-top:20px;align-items:flex-start">
+<div style="flex:1 1 440px;min-width:0">
+<h3 class="goth" style="margin:34px 0 10px;font-size:34px;line-height:1.1">{{t.k1h1}}</h3>
+<p style="margin:0 0 14px;font-size:21px;line-height:1.6">{{t.k1p1}}</p>
+<h3 class="goth" style="margin:34px 0 10px;font-size:34px;line-height:1.1">{{t.k1h2}}</h3>
+<p style="margin:0 0 14px;font-size:21px;line-height:1.6">{{t.k1p2a}}</p>
+<p style="margin:0 0 14px;font-size:21px;line-height:1.6">{{t.k1p2b}}</p>
+<h3 class="goth" style="margin:34px 0 10px;font-size:34px;line-height:1.1">{{t.k1h3}}</h3>
+<p style="margin:0 0 14px;font-size:21px;line-height:1.6">{{t.k1p3a}}</p>
+<p style="margin:0 0 14px;font-size:21px;line-height:1.6">{{t.k1p3b}}</p>
+</div>
+<div style="flex:1 1 440px;min-width:0">
+<h3 class="goth" style="margin:34px 0 10px;font-size:34px;line-height:1.1">{{t.k1h4}}</h3>
+<p style="margin:0 0 14px;font-size:21px;line-height:1.6">{{t.k1p4}}</p>
+<div style="margin:20px 0 22px;display:flex;flex-direction:column;gap:10px" aria-hidden="true">
+<div style="display:flex;align-items:center;gap:12px"><div style="width:100%;max-width:356px;height:30px;background:#1c1a18;border-radius:3px"></div><span style="font-size:18px;white-space:nowrap">{{t.bar1}}</span></div>
+<div style="display:flex;align-items:center;gap:12px"><div style="width:60%;max-width:214px;height:30px;background:#b3302a;border-radius:3px"></div><span style="font-size:18px;white-space:nowrap">{{t.bar2}}</span></div>
+</div>
+<p style="margin:0 0 14px;font-size:21px;line-height:1.6">{{t.k1p5}}</p>
+<h3 class="goth" style="margin:34px 0 10px;font-size:34px;line-height:1.1">{{t.k1h5}}</h3>
+<p style="margin:0 0 14px;font-size:21px;line-height:1.6">{{t.k1p6}}</p>
+<p style="margin:0 0 14px;font-size:21px;line-height:1.6">{{t.k1p7}}</p>
+<h3 class="goth" style="margin:34px 0 10px;font-size:34px;line-height:1.1">{{t.k1h6}}</h3>
+<p style="margin:0 0 14px;font-size:21px;line-height:1.6">{{t.k1p8}}</p>
+<p class="goth" style="margin:26px 0 0;font-size:34px;line-height:1.25;color:#5a3a14;white-space:pre-line">{{t.k1end}}</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- II: KOMISE -->
+<section id="pribeh" class="paper" style="color:#2a2118;background-color:#e8dab8">
+<div class="wrap" style="padding-top:88px;padding-bottom:88px">
+<p style="margin:0;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:#7a5a2a">{{t.k2ey}}</p>
+<h2 class="goth" style="margin:8px 0 12px;font-size:64px;line-height:1">{{t.k2h}}</h2>
+<p style="margin:0 0 36px;font-size:21px;max-width:720px">{{t.k2p}}</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="8">
+<button class="chip" onClick="{{s.pick}}" style="{{s.style}}">{{s.date}}</button>
+</sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start;background:rgba(255,250,235,.55);border:1px solid #c9b48a;border-radius:6px;padding:40px">
+<div style="flex:999 1 480px;min-width:0">
+<p style="margin:0;font-size:20px;color:#7a5a2a">{{cur.date}} · {{cur.place}}</p>
+<h3 class="goth" style="margin:6px 0 16px;font-size:46px;line-height:1.05">{{cur.title}}</h3>
+<p style="margin:0;font-size:22px;line-height:1.55;white-space:pre-line">{{cur.text}}</p>
+<sc-if value="{{cur.quote}}" hint-placeholder-val="{{false}}">
+<p style="margin:22px 0 0;font-size:24px;font-style:italic;color:#5a3a14">{{cur.quote}}</p>
+</sc-if>
+<div style="display:flex;gap:12px;margin-top:28px">
+<button class="chip" onClick="{{prev}}" style="border:1px solid #7a5a2a;background:transparent;color:#2a2118">{{t.prev}}</button>
+<button class="chip" onClick="{{next}}" style="border:none;background:#2a2118;color:#efe3c6">{{t.next}}</button>
+</div>
+</div>
+<div style="flex:1 1 300px;display:flex;justify-content:center">
+<sc-if value="{{cur.img}}" hint-placeholder-val="{{false}}">
+<figure style="margin:0;max-width:380px">
+<img src="{{cur.img}}" alt="{{cur.cap}}" style="width:100%;border:1px solid #a88c5c;box-shadow:0 10px 30px rgba(60,40,10,.25)">
+<figcaption style="margin-top:8px;font-size:15px;color:#6b5434">{{cur.cap}}</figcaption>
+</figure>
+</sc-if>
+<sc-if value="{{cur.big}}" hint-placeholder-val="{{true}}">
+<div class="goth" style="font-size:140px;line-height:1;color:{{accentOnPaper}};text-align:center">{{cur.big}}</div>
+</sc-if>
+</div>
+</div>
+</div>
+</section>
+
+<!-- III: TRAŤ -->
+<section id="trat" style="background:#1d1812">
+<div class="wrap" style="padding-top:88px;padding-bottom:88px">
+<p style="margin:0;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:#c9a24a">{{t.k3ey}}</p>
+<h2 class="goth" style="margin:8px 0 12px;font-size:64px;line-height:1">{{t.k3h}}</h2>
+<p style="margin:0 0 40px;font-size:21px;max-width:760px;color:#e4d6b4">{{t.k3p}}</p>
+<div style="overflow-x:auto;border:1px solid #3a3025;border-radius:6px;background:#15110c;padding:32px 24px 20px">
+<div style="min-width:1040px;position:relative">
+<div style="position:absolute;left:30px;right:30px;top:86px;height:10px;border-radius:5px;background:#3d6f8f" aria-hidden="true"></div>
+<p style="position:absolute;right:30px;top:100px;margin:0;font-size:15px;font-style:italic;color:#7fa6bf">{{t.river}}</p>
+<div style="display:grid;grid-template-columns:repeat(8, minmax(0, 1fr));gap:8px;position:relative">
+<sc-for list="{{pillars}}" as="p" hint-placeholder-count="8">
+<button class="pill" onClick="{{p.pick}}" aria-label="{{p.aria}}" style="display:flex;flex-direction:column;align-items:center;color:#efe3c6">
+<span style="{{p.postStyle}}">{{p.num}}</span>
+<span style="margin-top:30px;font-size:17px;font-weight:600;text-align:center;line-height:1.2">{{p.place}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:36px;margin-top:32px;align-items:stretch">
+<div class="paper" style="flex:999 1 520px;min-width:0;color:#2a2118;border-radius:6px;padding:36px">
+<p style="margin:0;font-size:18px;color:#7a5a2a">{{pil.side}} · {{pil.date}}</p>
+<h3 class="goth" style="margin:6px 0 14px;font-size:44px;line-height:1.05">{{pil.title}}</h3>
+<p style="margin:0;font-size:21px;line-height:1.55">{{pil.text}}</p>
+</div>
+<figure style="flex:1 1 360px;margin:0">
+<img src="/_blob/a618a33f444a51b05b766d5aaf4d7ae2" alt="{{t.mapCap}}" style="width:100%;border-radius:4px;border:1px solid #3a3025">
+<figcaption style="margin-top:8px;font-size:15px;color:#bfae8a">{{t.mapCap}}</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<!-- IV: KOMISAŘI -->
+<section id="komisari" class="paper" style="color:#2a2118">
+<div class="wrap" style="padding-top:88px;padding-bottom:88px">
+<p style="margin:0;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:#7a5a2a">{{t.k4ey}}</p>
+<h2 class="goth" style="margin:8px 0 36px;font-size:64px;line-height:1">{{t.k4h}}</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:28px">
+<article style="background:#1f1b17;color:#efe3c6;border-radius:6px;padding:36px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:18px">
+<img src="/_blob/bbb8964a52d42c01ea25a84643a46152" alt="" style="width:84px;height:84px;border-radius:50%;background:#efe3c6;padding:6px;box-sizing:border-box">
+<div><p style="margin:0;font-size:16px;letter-spacing:.15em;text-transform:uppercase;color:#bfb8a6">{{t.forP}}</p><h3 class="goth" style="margin:2px 0 0;font-size:38px">Carl Gottlob von Nüßler</h3></div>
+</div>
+<p style="margin:0;font-size:20px;line-height:1.5">{{t.nusText}}</p>
+<dl style="margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:19px">
+<dt style="color:#bfb8a6">{{t.diety}}</dt><dd style="margin:0">{{t.nusDiety}}</dd>
+<dt style="color:#bfb8a6">{{t.vsedle}}</dt><dd style="margin:0">{{t.nusSedlo}}</dd>
+</dl>
+</article>
+<article style="background:#7d1f19;color:#fbeee0;border-radius:6px;padding:36px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:18px">
+<img src="/_blob/ebd70665c0f8c265e58b6094d2f7155f" alt="" style="width:84px;height:84px;border-radius:50%;background:#efe3c6;padding:6px;box-sizing:border-box">
+<div><p style="margin:0;font-size:16px;letter-spacing:.15em;text-transform:uppercase;color:#f0c9bd">{{t.forR}}</p><h3 class="goth" style="margin:2px 0 0;font-size:38px">Johann Wolfgang von Dorsch</h3></div>
+</div>
+<p style="margin:0;font-size:20px;line-height:1.5">{{t.dorText}}</p>
+<dl style="margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:19px">
+<dt style="color:#f0c9bd">{{t.diety}}</dt><dd style="margin:0">{{t.dorDiety}}</dd>
+<dt style="color:#f0c9bd">{{t.odmena}}</dt><dd style="margin:0">{{t.dorOdm}}</dd>
+</dl>
+</article>
+</div>
+</div>
+</section>
+
+<!-- V: STRANA -->
+<section id="strana" style="background:#15110c">
+<div class="wrap" style="padding-top:88px;padding-bottom:88px">
+<p style="margin:0;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:#c9a24a;text-align:center">{{t.k5ey}}</p>
+<h2 class="goth" style="margin:8px 0 14px;font-size:64px;line-height:1;text-align:center">{{t.k5h}}</h2>
+<p style="margin:0 auto 36px;font-size:22px;line-height:1.5;color:#e4d6b4;text-align:center;max-width:820px">{{t.k5p}}</p>
+<p class="goth" style="margin:0 0 4px;font-size:36px;text-align:center">{{t.pickTitle}}</p>
+<p style="margin:0 0 22px;font-size:18px;color:#bfae8a;text-align:center">{{t.pickHint}}</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:24px;max-width:760px;margin:0 auto">
+<button class="pill" onClick="{{pickP}}" aria-pressed="{{isP}}" style="{{cardP}}">
+<img src="/_blob/cb02e58c6dccfc91a41337113e435c5c" alt="Fridrich II." style="width:100%;aspect-ratio:4/5;object-fit:cover;display:block;filter:sepia(.25)">
+<span style="display:block;padding:20px 22px 24px;text-align:left">
+<span style="display:flex;align-items:center;gap:14px"><img src="/_blob/94627f99185075f32ce94c4d9c2a47f4" alt="" style="width:52px;height:59px;flex:none"><span class="goth" style="display:block;font-size:40px;line-height:1">{{t.cardPname}}</span></span>
+<span style="display:block;margin-top:4px;font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:#bfb8a6">{{t.cardPsub}}</span>
+<span style="display:block;margin-top:10px;font-size:19px;line-height:1.45">{{t.cardPtext}}</span>
+<span style="{{tagP}}">{{tagPText}}</span>
+</span>
+</button>
+<button class="pill" onClick="{{pickR}}" aria-pressed="{{isR}}" style="{{cardR}}">
+<img src="/_blob/8de3ee839b8d0f7f0936d683ba80c7e2" alt="Marie Terezie" style="width:100%;aspect-ratio:4/5;object-fit:cover;display:block;filter:sepia(.25)">
+<span style="display:block;padding:20px 22px 24px;text-align:left">
+<span style="display:flex;align-items:center;gap:14px"><img src="/_blob/97ee4317dd524172e0f85ab42c10230d" alt="" style="width:52px;height:59px;flex:none"><span class="goth" style="display:block;font-size:40px;line-height:1">{{t.cardRname}}</span></span>
+<span style="display:block;margin-top:4px;font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:#f0c9bd">{{t.cardRsub}}</span>
+<span style="display:block;margin-top:10px;font-size:19px;line-height:1.45">{{t.cardRtext}}</span>
+<span style="{{tagR}}">{{tagRText}}</span>
+</span>
+</button>
+</div>
+<p style="margin:14px auto 44px;font-size:14px;color:#8f8068;text-align:center;max-width:980px">{{t.portrCap}}</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:18px;margin-bottom:36px">
+<div style="border:1px solid #3a3025;border-radius:6px;padding:24px;background:#1d1812"><p class="goth" style="margin:0 0 6px;font-size:40px;color:#c9a24a">I.</p><p style="margin:0;font-size:20px;line-height:1.5">{{t.r1}}</p></div>
+<div style="border:1px solid #3a3025;border-radius:6px;padding:24px;background:#1d1812"><p class="goth" style="margin:0 0 6px;font-size:40px;color:#c9a24a">II.</p><p style="margin:0;font-size:20px;line-height:1.5">{{t.r2}}</p></div>
+<div style="border:1px solid #3a3025;border-radius:6px;padding:24px;background:#1d1812"><p class="goth" style="margin:0 0 6px;font-size:40px;color:#c9a24a">III.</p><p style="margin:0;font-size:20px;line-height:1.5">{{t.r3}}</p></div>
+</div>
+<div style="border:1px solid #3a3025;border-radius:6px;background:#1d1812;padding:28px 28px 22px;margin-bottom:56px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px">
+<h3 class="goth" style="margin:0;font-size:34px">{{t.simH}}</h3>
+<button class="chip" onClick="{{simRun}}" style="border:1px solid #c9a24a;background:#c9a24a;color:#1a140d;font-weight:600">{{t.simBtn}}</button>
+</div>
+<div style="overflow-x:auto">
+<div style="min-width:640px">
+<div style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px 16px;align-items:center">
+<span style="font-size:18px;font-weight:600">{{t.simP}}</span>
+<div style="position:relative;height:40px;border-bottom:1px solid #3a3025">
+<sc-for list="{{simP}}" as="d" hint-placeholder-count="21"><span style="{{d.style}}"></span></sc-for>
+<span style="{{medPStyle}}"></span>
+</div>
+<span style="font-size:18px;font-weight:600;color:#e9877d">{{t.simR}}</span>
+<div style="position:relative;height:40px;border-bottom:1px solid #3a3025">
+<sc-for list="{{simR}}" as="d" hint-placeholder-count="21"><span style="{{d.style}}"></span></sc-for>
+<span style="{{medRStyle}}"></span>
+</div>
+<span></span>
+<div style="display:flex;justify-content:space-between;font-size:15px;color:#a8977a"><span>8 h</span><span>10 h</span><span>12 h</span><span>14 h</span><span>16 h</span><span>18 h</span></div>
+</div>
+</div>
+</div>
+<p style="margin:16px 0 0;font-size:19px;line-height:1.5;color:#e4d6b4">{{t.simLegend}} {{t.simP}}: <strong>{{medPText}}</strong> · {{t.simR}}: <strong>{{medRText}}</strong>. <span style="color:#fff">{{simWinner}}</span></p>
+<p style="margin:6px 0 0;font-size:15px;color:#a8977a">{{t.simFake}}</p>
+</div>
+<div style="max-width:900px;margin:0 auto">
+<h3 class="goth" style="margin:0 0 6px;font-size:40px;text-align:center">{{t.quizH}}</h3>
+<p style="margin:0 0 26px;font-size:20px;color:#e4d6b4;text-align:center">{{t.quizP}}</p>
+<sc-if value="{{quizOn}}" hint-placeholder-val="{{true}}">
+<div class="paper" style="color:#2a2118;border-radius:6px;padding:40px">
+<p style="margin:0;font-size:18px;color:#7a5a2a">{{qOf}}</p>
+<h3 class="goth" style="margin:6px 0 24px;font-size:42px;line-height:1.1">{{q.title}}</h3>
+<div style="display:flex;flex-direction:column;gap:12px">
+<button class="chip" onClick="{{q.a}}" style="border:1px solid #2a2118;background:rgba(255,255,255,.4);color:#2a2118;border-radius:6px;text-align:left;padding:14px 20px;font-size:21px">{{q.aText}}</button>
+<button class="chip" onClick="{{q.b}}" style="border:1px solid #2a2118;background:rgba(255,255,255,.4);color:#2a2118;border-radius:6px;text-align:left;padding:14px 20px;font-size:21px">{{q.bText}}</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{quizDone}}" hint-placeholder-val="{{false}}">
+<div style="{{resultBox}}">
+<img src="{{resultImg}}" alt="" style="width:150px;height:150px">
+<h3 class="goth" style="margin:14px 0 8px;font-size:52px">{{resultTitle}}</h3>
+<p style="margin:0 auto;font-size:22px;max-width:620px;line-height:1.5">{{resultText}}</p>
+<button class="chip" onClick="{{restart}}" style="margin-top:24px;border:1px solid currentColor;background:transparent;color:inherit">{{t.again}}</button>
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+
+<!-- VI: SLOUP -->
+<section id="sloup" style="background:#1d1812">
+<div class="wrap" style="padding-top:88px;padding-bottom:88px;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+<div style="flex:999 1 480px;min-width:0">
+<p style="margin:0;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:#c9a24a">{{t.k6ey}}</p>
+<h2 class="goth" style="margin:8px 0 12px;font-size:64px;line-height:1">{{t.k6h}}</h2>
+<p style="margin:0 0 28px;font-size:21px;line-height:1.5;color:#e4d6b4">{{t.k6p}}</p>
+<p style="margin:0 0 12px;font-size:18px;color:#bfae8a">{{t.k6hint}}</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px">
+<sc-for list="{{parts}}" as="pt" hint-placeholder-count="4">
+<button class="chip" onClick="{{pt.pick}}" style="{{pt.style}}">{{pt.label}}</button>
+</sc-for>
+</div>
+<div class="paper" style="color:#2a2118;border-radius:6px;padding:30px">
+<h3 class="goth" style="margin:0 0 10px;font-size:36px;line-height:1.1">{{part.title}}</h3>
+<p style="margin:0;font-size:21px;line-height:1.55">{{part.text}}</p>
+</div>
+<p style="margin:26px 0 0;font-size:20px;line-height:1.5;color:#e0c27a"><em>{{t.medal}}</em></p>
+</div>
+<div style="flex:1 1 300px;display:flex;flex-direction:column;align-items:center">
+<img src="/_blob/32f78900215338278f30c0aa798ccb38" alt="{{t.sloupCap}}" style="width:240px;height:auto;filter:drop-shadow(0 20px 30px rgba(0,0,0,.5))">
+<p style="margin:14px 0 0;font-size:16px;color:#bfae8a;text-align:center">{{t.sloupCap}}</p>
+</div>
+</div>
+</section>
+
+<!-- VII: GLEJT -->
+<section id="mapa" class="paper" style="color:#2a2118;border-bottom:1px solid #c9b48a">
+<div class="wrap" style="padding-top:64px;padding-bottom:64px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px">
+<div>
+<p style="margin:0;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:#7a5a2a">{{t.mapEy}}</p>
+<h2 class="goth" style="margin:6px 0 0;font-size:52px;line-height:1">{{t.mapH}}</h2>
+</div>
+<p style="margin:0;font-size:19px;max-width:620px">{{t.mapP}}</p>
+</div>
+<figure style="margin:0;border-radius:4px;overflow:hidden;box-shadow:0 10px 30px rgba(40,25,10,.3)">
+__MAPSVG__
+</figure>
+<div style="display:flex;flex-wrap:wrap;gap:22px;align-items:center;margin-top:18px;font-size:17px">
+<span style="display:inline-flex;align-items:center;gap:8px"><svg width="40" height="10" aria-hidden="true"><line x1="2" y1="5" x2="38" y2="5" stroke="#9d241c" stroke-width="6" stroke-dasharray="2 9" stroke-linecap="round"/></svg>{{t.mapL1}}</span>
+<span style="display:inline-flex;align-items:center;gap:8px"><svg width="40" height="10" aria-hidden="true"><line x1="0" y1="5" x2="40" y2="5" stroke="#1a1a1a" stroke-width="5" stroke-dasharray="8 8"/><line x1="0" y1="5" x2="40" y2="5" stroke="#9d241c" stroke-width="5" stroke-dasharray="8 8" stroke-dashoffset="8"/></svg>{{t.mapL2}}</span>
+<span style="display:inline-flex;align-items:center;gap:8px"><svg width="14" height="26" aria-hidden="true"><rect x="3" y="4" width="8" height="22" fill="#5a3b1e"/><rect x="0" y="0" width="14" height="6" fill="#1a1a1a"/><rect x="0" y="6" width="14" height="4" fill="#9d241c"/></svg>{{t.mapL3}}</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:20px">
+<a href="https://mapy.com/s/dolarahaco" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;background:#2a2118;color:#efe3c6;text-decoration:none;font-size:20px;font-weight:600">{{t.mapLink}}</a>
+<span style="font-size:16px;color:#5a4a34;font-style:italic">{{t.mapNote}}</span>
+</div>
+</div>
+</section>
+<section id="glejt" style="background:#15110c">
+<div class="wrap" style="padding-top:88px;padding-bottom:88px;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+<div style="flex:1 1 400px;min-width:0">
+<p style="margin:0;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:#c9a24a">{{t.k7ey}}</p>
+<h2 class="goth" style="margin:8px 0 14px;font-size:60px;line-height:1.02">{{t.k7h}}</h2>
+<p style="margin:0 0 24px;font-size:21px;line-height:1.5;color:#e4d6b4">{{t.k7p}}</p>
+<label for="jmeno" style="display:block;font-size:18px;color:#bfae8a;margin-bottom:8px">{{t.k7label}}</label>
+<input id="jmeno" type="text" placeholder="{{t.k7ph}}" value="{{gName}}" onChange="{{setName}}" style="font:inherit;font-size:22px;width:100%;max-width:380px;min-height:52px;padding:0 16px;border-radius:6px;border:1px solid #6b5a40;background:#1d1812;color:#efe3c6;box-sizing:border-box">
+<div style="margin-top:28px">
+<a href="https://www.bkludgerovice.cz/prajzske-kilo/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:56px;padding:0 32px;border-radius:999px;background:{{accent}};color:{{accentInk}};text-decoration:none;font-size:21px;font-weight:600">{{t.k7cta}}</a>
+</div>
+</div>
+<div style="flex:1 1 440px;display:flex;justify-content:center">
+<div class="paper" style="position:relative;width:100%;max-width:500px;color:#2a2118;padding:44px 44px 40px;box-sizing:border-box;box-shadow:0 20px 50px rgba(0,0,0,.55);border:1px solid #b89c6a">
+<p class="goth" style="margin:0;font-size:64px;line-height:1;text-align:center">{{t.gH}}</p>
+<p style="margin:6px 0 22px;font-size:16px;letter-spacing:.18em;text-transform:uppercase;text-align:center;color:#7a5a2a">{{t.gSub}}</p>
+<p style="margin:0 0 14px;font-size:19px;line-height:1.6">{{t.gP1}}</p>
+<p class="goth" style="margin:0 0 14px;font-size:38px;line-height:1.1;text-align:center;color:{{accentOnPaper}}">{{gShown}}</p>
+<p style="margin:0 0 14px;font-size:19px;line-height:1.6">{{t.gP2a}} {{gSide}} {{t.gP2b}}</p>
+<p style="margin:0;padding-right:110px;font-size:17px;font-style:italic;color:#5a4a34">{{t.gDate}}</p>
+<img src="{{gSeal}}" alt="" style="position:absolute;right:22px;bottom:-30px;width:110px;height:110px;transform:rotate(-12deg)">
+</div>
+</div>
+</div>
+</section>
+
+<!-- ZÁVĚR -->
+<section class="paper" style="color:#2a2118">
+<div class="wrap" style="padding-top:96px;padding-bottom:96px;text-align:center">
+<p class="goth" style="margin:0;font-size:30px;color:#7a5a2a">{{t.endMotto}}</p>
+<p style="margin:4px 0 0;font-size:18px;font-style:italic;color:#7a5a2a">{{t.endMottoTr}}</p>
+<p style="margin:2px 0 0;font-size:15px"><a href="https://polona.pl/preview/e5e5c1f2-46dd-42ae-8c93-552db80f5ba4" target="_blank" rel="noopener" style="color:#7a5a2a">{{t.endMottoSrc}}</a></p>
+<h2 class="goth" style="margin:14px 0 18px;font-size:84px;line-height:1">{{t.endH}}</h2>
+<p style="margin:0 auto 34px;font-size:24px;max-width:720px;line-height:1.5">{{t.endP}}</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center">
+<a href="https://www.bkludgerovice.cz/prajzske-kilo/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;background:#2a2118;color:#efe3c6;text-decoration:none;font-size:20px;font-weight:600">{{t.endCta}}</a>
+<a href="#proc" style="display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;border:1px solid #2a2118;color:#2a2118;text-decoration:none;font-size:20px">{{t.endCta2}}</a>
+</div>
+</div>
+</section>
+
+<footer style="border-top:1px solid #3a3025">
+<div class="wrap" style="padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:16px;color:#a8977a">
+<a href="https://www.bkludgerovice.cz/prajzske-kilo/" target="_blank" rel="noopener" style="color:#c9a24a">{{t.foot1}}</a>
+<span>{{t.foot2}}</span>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":__H__}}'>
+var I18N = __I18N__;
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { lang: 'cs', side: '', step: 0, pil: 3, qi: 0, score: 0, part: 0, name: '', seed: 7 }; }
+  renderVals() {
+    var st = this.state, self = this, side = st.side, lang = st.lang;
+    var D = I18N[lang], t = D.t;
+    var isP = side === 'prusko', isR = side === 'rakousko';
+    var accent = isP ? '#e8e2d0' : isR ? '#c8372d' : '#c9a24a';
+    var accentInk = isR ? '#fff' : '#1a140d';
+    var chip = function (on, bg, ink) { return 'display:inline-flex;align-items:center;gap:10px;width:200px;min-height:64px;box-sizing:border-box;border-radius:14px;padding:8px 14px 8px 10px;' + (on ? 'border:1px solid ' + bg + ';background:' + bg + ';color:' + ink : 'border:1px solid #6b5a40;background:transparent;color:#efe3c6'); };
+    var langs = [['cs','CZ','Čeština'],['pl','PL','Polski'],['en','EN','English']].map(function (l) { var on = l[0] === lang; return { code: l[1], name: l[2], on: on, cz: l[0] === 'cs', pl: l[0] === 'pl', en: l[0] === 'en', pick: function () { self.setState({ lang: l[0] }); }, style: 'display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;' + (on ? 'border:1px solid #c9a24a;background:#2a2117;color:#f3dca3' : 'border:1px solid transparent;background:transparent;color:#bfae8a') }; });
+    var steps = D.steps;
+    var stepsV = steps.map(function (s, i) { var on = i === st.step; return { date: s.date, pick: function () { self.setState({ step: i }); }, style: on ? 'border:1px solid #2a2118;background:#2a2118;color:#efe3c6' : 'border:1px solid #7a5a2a;background:transparent;color:#2a2118' }; });
+    var c = steps[st.step];
+    var cur = { date: c.date, place: c.place, title: c.title, text: c.text, quote: c.quote || '', img: c.img || '', cap: c.cap || '', big: c.big || '' };
+    var pillarsV = D.pillars.map(function (p, i) {
+      var on = i === st.pil;
+      var bg = p.who === 'r' ? '#c8372d' : p.who === 'both' ? 'linear-gradient(90deg,#141414 50%,#c8372d 50%)' : p.who === 'p' ? '#141414' : '#c9a24a';
+      var ink = p.who === '' ? '#1a140d' : '#e0c27a';
+      return { num: p.who === 'both' ? 'LIII · XLIX' : p.num, place: p.place, aria: p.title + ', ' + p.place, pick: function () { self.setState({ pil: i }); },
+        postStyle: 'display:flex;align-items:flex-start;justify-content:center;width:' + (p.who === 'both' ? 92 : 64) + 'px;height:96px;padding-top:12px;box-sizing:border-box;background:' + bg + ';color:' + ink + ';font-weight:600;font-size:16px;border:2px solid ' + (on ? '#f3dca3' : '#3a3025') + ';box-shadow:' + (on ? '0 0 0 4px rgba(243,220,163,.35)' : 'none') + ';border-radius:4px 4px 0 0' };
+    });
+    var pl = D.pillars[st.pil];
+    var qs = D.quiz;
+    var answer = function (pts) { return function () { var sc = st.score + pts, qi = st.qi + 1; var u = { qi: qi, score: sc }; if (qi >= 3) { u.side = sc >= 2 ? 'prusko' : 'rakousko'; } self.setState(u); }; };
+    var qi = Math.min(st.qi, 2);
+    var q = { title: qs[qi][0], aText: qs[qi][1], bText: qs[qi][2], a: answer(1), b: answer(0) };
+    var partsV = D.parts.map(function (x, i) { var on = i === st.part; return { label: x[0], pick: function () { self.setState({ part: i }); }, style: on ? 'border:1px solid #e0c27a;background:#e0c27a;color:#1a140d' : 'border:1px solid #6b5a40;background:transparent;color:#efe3c6' }; });
+    var partCur = D.parts[st.part];
+    var rnd = (function (x) { return function () { x = (x * 1103515245 + 12345) % 2147483648; return x / 2147483648; }; })(st.seed * 7919 + 13);
+    var mk = function (shift) { var a = []; for (var i = 0; i < 21; i++) { var tt = 600 + shift + (rnd() + rnd() + rnd() - 1.5) * 220; a.push(Math.max(500, Math.min(1060, tt))); } return a.sort(function (x, y) { return x - y; }); };
+    var tp = mk(rnd() * 60 - 30), tr = mk(rnd() * 60 - 30);
+    var medP = tp[10], medR = tr[10];
+    var pos = function (v) { return ((v - 480) / 600 * 100).toFixed(2); };
+    var dot = function (col) { return function (v) { return { style: 'position:absolute;top:12px;left:calc(' + pos(v) + '% - 7px);width:14px;height:14px;border-radius:50%;background:' + col + ';border:1px solid rgba(255,255,255,.35)' }; }; };
+    var medStyle = function (v, col) { return 'position:absolute;top:-4px;bottom:-4px;left:' + pos(v) + '%;width:3px;background:' + col; };
+    var hm = function (v) { var h = Math.floor(v / 60), m = Math.round(v % 60); if (m === 60) { h++; m = 0; } return h + ' ' + t.hrs + ' ' + (m < 10 ? '0' : '') + m + ' ' + t.mins; };
+    var nm = (st.name || '').trim();
+    var done = st.qi >= 3;
+    var card = function (on, base) { return 'display:flex;flex-direction:column;justify-content:flex-start;align-self:stretch;height:100%;width:100%;border-radius:8px;overflow:hidden;text-align:left;' + base + (on ? ';outline:4px solid #f3dca3;outline-offset:3px' : ';outline:none'); };
+    var tag = function (on) { return 'display:inline-flex;align-items:center;margin-top:16px;min-height:40px;padding:0 18px;border-radius:999px;font-size:17px;font-weight:600;' + (on ? 'background:#f3dca3;color:#1a140d' : 'border:1px solid currentColor'); };
+    return {
+      t: t, langs: langs,
+      accent: accent, accentInk: accentInk,
+      accentOnPaper: isR ? '#a32a22' : isP ? '#1a1a1a' : '#8a6a2e',
+      isP: isP, isR: isR,
+      sideLine: side === '' ? t.sideNone : isP ? t.sideP : t.sideR,
+      chipP: chip(isP, '#e8e2d0', '#1a140d'), chipR: chip(isR, '#c8372d', '#fff'),
+      pickP: function () { self.setState({ side: 'prusko' }); }, pickR: function () { self.setState({ side: 'rakousko' }); },
+      cardP: card(isP, 'background:#1f1b17;color:#efe3c6;border:1px solid #4a4237'), cardR: card(isR, 'background:#7d1f19;color:#fbeee0;border:1px solid #a8453c'),
+      tagP: tag(isP), tagR: tag(isR), tagPText: isP ? t.chosen : t.choose, tagRText: isR ? t.chosen : t.choose,
+      steps: stepsV, cur: cur,
+      prev: function () { self.setState({ step: (st.step + steps.length - 1) % steps.length }); },
+      next: function () { self.setState({ step: (st.step + 1) % steps.length }); },
+      pillars: pillarsV, pil: { side: pl.side, date: pl.date, title: pl.title, text: pl.text },
+      quizOn: !done, quizDone: done, qOf: t.qOf.replace('{n}', qi + 1), q: q,
+      resultTitle: isP ? t.resP : t.resR, resultText: isP ? t.resPt : t.resRt,
+      resultImg: isP ? '/_blob/bbb8964a52d42c01ea25a84643a46152' : '/_blob/ebd70665c0f8c265e58b6094d2f7155f',
+      resultBox: 'text-align:center;border-radius:6px;padding:44px;' + (isP ? 'background:#1f1b17;color:#efe3c6;border:1px solid #e8e2d0' : 'background:#7d1f19;color:#fbeee0;border:1px solid #e9a397'),
+      restart: function () { self.setState({ qi: 0, score: 0 }); },
+      simP: tp.map(dot('#e8e2d0')), simR: tr.map(dot('#c8372d')),
+      medPStyle: medStyle(medP, '#f3dca3'), medRStyle: medStyle(medR, '#ffb3a8'),
+      medPText: hm(medP), medRText: hm(medR),
+      simWinner: medP < medR ? t.winP : medP > medR ? t.winR : t.draw,
+      simRun: function () { self.setState({ seed: st.seed + 1 }); },
+      parts: partsV, part: { title: partCur[1], text: partCur[2] },
+      gName: st.name, setName: function (e) { self.setState({ name: e.target.value }); },
+      gShown: nm || t.gName,
+      gSide: isR ? t.gSideR : isP ? t.gSideP : t.gSideN,
+      gSeal: '/_blob/ebd70665c0f8c265e58b6094d2f7155f'
+    };
+  }
+}
+</script>
+</body>
+</html>
