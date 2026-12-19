@@ -254,3 +254,7 @@ STEPS['cs'].insert(1, ('27. 6. 1742','Vratislav','Mír vytroubený na trhu','Př
 STEPS['pl'].insert(1, ('27.06.1742','Wrocław','Pokój odtrąbiony na rynku','Pokój preliminaryjny zostaje uroczyście ogłoszony we Wrocławiu. Trębacze obwieszczają go na rynku i na ulicach miasta.','„… allhier den 27. Junii solenniter ausgeblasenen Friedens” Pokoju, który tu 27 czerwca uroczyście odtrąbiono. (kazanie G. Jachmanna, 1742)'))
 STEPS['en'].insert(1, ('27 Jun 1742','Breslau','Peace sounded in the market square','The preliminary peace is solemnly proclaimed in Breslau. Trumpeters announce it in the market square and the streets of the city.','“… allhier den 27. Junii solenniter ausgeblasenen Friedens” The peace solemnly sounded here on 27 June. (sermon by G. Jachmann, 1742)'))
 STEP_EXTRA.insert(1, ('big','27. 6.'))
+
+T['cs'].update(mapOldShort='Celá mapa')
+T['pl'].update(mapOldShort='Cała mapa')
+T['en'].update(mapOldShort='Full map')
