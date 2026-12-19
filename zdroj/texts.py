@@ -293,3 +293,7 @@ STEP_EXTRA[3] = ('img','smlouva')
 STEP_CAP['cs']['smlouva']='Definitif-Friedens-Tractat, tisk J. J. Korna, Vratislav 1742. Foto: Deutsches Historisches Museum, Berlín, inv. č. R 57/258.9, licence CC BY-NC-ND 4.0'
 STEP_CAP['pl']['smlouva']='Definitif-Friedens-Tractat, druk J. J. Korna, Wrocław 1742. Fot.: Deutsches Historisches Museum, Berlin, nr inw. R 57/258.9, licencja CC BY-NC-ND 4.0'
 STEP_CAP['en']['smlouva']='Definitif-Friedens-Tractat, printed by J. J. Korn, Breslau 1742. Photo: Deutsches Historisches Museum, Berlin, inv. no. R 57/258.9, licence CC BY-NC-ND 4.0'
+
+T['cs'].update(mapExplore='Prozkoumat celou mapu', mapHint='Kolečkem myši přibližuj, tažením posouvej.', mapFit='Celá mapa', mapNewTab='Otevřít v nové kartě', mapClose='Zavřít', mapLoading='Načítám mapu (asi 11 MB)…', mapErr='Mapu se nepodařilo načíst. Otevři ji v nové kartě.')
+T['pl'].update(mapExplore='Zbadaj całą mapę', mapHint='Kółkiem myszy przybliżaj, przeciąganiem przesuwaj.', mapFit='Cała mapa', mapNewTab='Otwórz w nowej karcie', mapClose='Zamknij', mapLoading='Wczytuję mapę (ok. 11 MB)…', mapErr='Nie udało się wczytać mapy. Otwórz ją w nowej karcie.')
+T['en'].update(mapExplore='Explore the full map', mapHint='Scroll to zoom, drag to pan.', mapFit='Whole map', mapNewTab='Open in new tab', mapClose='Close', mapLoading='Loading the map (about 11 MB)…', mapErr='The map could not be loaded. Open it in a new tab.')

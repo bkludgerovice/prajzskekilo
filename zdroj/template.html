@@ -228,10 +228,10 @@ a{color:#e0c27a}a:hover{color:#f3dca3}
 <p style="margin:0;font-size:21px;line-height:1.55">{{pil.text}}</p>
 </div>
 <figure style="flex:1 1 360px;margin:0">
-<a href="https://www.bkludgerovice.cz/wp-content/uploads/2026/12/Speciale-Delineation-der-ober-schlesischen-Landes-graenitz-nebst-dem.-1r-scaled.jpg" target="_blank" rel="noopener" title="{{t.mapOld}}" style="display:block;position:relative">
+<button type="button" onClick="{{openViewer}}" title="{{t.mapExplore}}" style="display:block;position:relative;width:100%;padding:0;border:none;background:none;cursor:zoom-in;font:inherit">
 <img src="/_blob/a618a33f444a51b05b766d5aaf4d7ae2" alt="{{t.mapCap}}" style="display:block;width:100%;border-radius:4px;border:1px solid #3a3025">
-<span style="position:absolute;right:10px;bottom:10px;padding:6px 14px;border-radius:999px;background:rgba(21,17,12,.85);color:#efe3c6;font-size:16px">{{t.mapOldShort}} &#8599;</span>
-</a>
+<span style="position:absolute;right:10px;bottom:10px;padding:6px 14px;border-radius:999px;background:rgba(21,17,12,.85);color:#efe3c6;font-size:16px">&#128269; {{t.mapExplore}}</span>
+</button>
 <figcaption style="margin-top:8px;font-size:15px;color:#bfae8a">{{t.mapCap}} <a href="https://www.bkludgerovice.cz/wp-content/uploads/2026/12/Speciale-Delineation-der-ober-schlesischen-Landes-graenitz-nebst-dem.-1r-scaled.jpg" target="_blank" rel="noopener" style="color:#c9a24a">{{t.mapOld}} &#8599;</a></figcaption>
 </figure>
 </div>
@@ -480,6 +480,25 @@ __MAPSVG__
 </div>
 </section>
 
+<sc-if value="{{viewerOn}}" hint-placeholder-val="{{false}}">
+<div id="mapviewer" role="dialog" aria-label="{{t.mapOld}}" style="position:fixed;inset:0;z-index:1000;background:#0f0b07;display:flex;flex-direction:column">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;border-bottom:1px solid #3a3025;color:#efe3c6">
+<span class="goth" style="font-size:26px">Speciale Delineation · 1782</span>
+<span style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+<span style="font-size:15px;color:#bfae8a">{{t.mapHint}}</span>
+<button type="button" class="chip" data-z="in" aria-label="+" style="min-width:44px;border:1px solid #6b5a40;background:#1d1812;color:#efe3c6;font-size:22px">+</button>
+<button type="button" class="chip" data-z="out" aria-label="−" style="min-width:44px;border:1px solid #6b5a40;background:#1d1812;color:#efe3c6;font-size:22px">&#8722;</button>
+<button type="button" class="chip" data-z="fit" style="border:1px solid #6b5a40;background:#1d1812;color:#efe3c6;font-size:16px">{{t.mapFit}}</button>
+<a href="https://www.bkludgerovice.cz/wp-content/uploads/2026/12/Speciale-Delineation-der-ober-schlesischen-Landes-graenitz-nebst-dem.-1r-scaled.jpg" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #6b5a40;color:#efe3c6;text-decoration:none;font-size:16px">{{t.mapNewTab}} &#8599;</a>
+<button type="button" class="chip" onClick="{{closeViewer}}" aria-label="{{t.mapClose}}" style="border:1px solid #c9a24a;background:#c9a24a;color:#1a140d;font-size:16px;font-weight:600">&#10005; {{t.mapClose}}</button>
+</span>
+</div>
+<div data-stage="1" style="position:relative;flex:1;overflow:hidden;cursor:grab;touch-action:none;user-select:none">
+<p data-load="1" style="position:absolute;left:0;right:0;top:45%;margin:0;text-align:center;font-size:20px;color:#bfae8a">{{t.mapLoading}}</p>
+<img src="https://www.bkludgerovice.cz/wp-content/uploads/2026/12/Speciale-Delineation-der-ober-schlesischen-Landes-graenitz-nebst-dem.-1r-scaled.jpg" alt="{{t.mapOld}}" draggable="false" style="position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;opacity:0;transition:opacity .3s">
+</div>
+</div>
+</sc-if>
 <footer style="border-top:1px solid #3a3025">
 <div class="wrap" style="padding-top:36px;padding-bottom:8px;text-align:center">
 <p style="margin:0 0 18px;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:#c9a24a">{{t.footArms}}</p>
@@ -496,7 +515,34 @@ __MAPSVG__
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":__H__}}'>
 var I18N = __I18N__;
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { lang: 'cs', side: '', step: 0, pil: 3, qi: 0, score: 0, part: 0, name: '', seed: 7 }; }
+  constructor(p) { super(p); this.state = { lang: 'cs', side: '', step: 0, pil: 3, qi: 0, score: 0, part: 0, name: '', seed: 7, viewer: false }; }
+  componentDidMount() { this.bindViewer(); }
+  componentDidUpdate() { this.bindViewer(); }
+  bindViewer() {
+    var self = this, root = document.getElementById('mapviewer');
+    if (!root || root._bound) return; root._bound = true;
+    var stage = root.querySelector('[data-stage]'), img = stage.querySelector('img'), load = stage.querySelector('[data-load]');
+    var v = self._mv || (self._mv = { s: 0, x: 0, y: 0 }), pts = {}, last = null;
+    function apply() { img.style.transform = 'translate(' + v.x + 'px,' + v.y + 'px) scale(' + v.s + ')'; }
+    function fitS() { var r = stage.getBoundingClientRect(); return Math.min(r.width / img.naturalWidth, r.height / img.naturalHeight); }
+    function fit() { var r = stage.getBoundingClientRect(), f = fitS(); v.s = f; v.x = (r.width - img.naturalWidth * f) / 2; v.y = (r.height - img.naturalHeight * f) / 2; apply(); }
+    function zoomAt(k, cx, cy) { var f = fitS(), ns = Math.max(f * 0.8, Math.min(v.s * k, 4)); k = ns / v.s; v.x = cx - (cx - v.x) * k; v.y = cy - (cy - v.y) * k; v.s = ns; apply(); }
+    function ready() { load.style.display = 'none'; img.style.opacity = '1'; if (!v.s) fit(); else apply(); }
+    if (img.complete && img.naturalWidth) ready(); else { img.onload = ready; img.onerror = function () { load.textContent = self._errText || ''; }; }
+    stage.addEventListener('wheel', function (e) { e.preventDefault(); if (!v.s) return; var r = stage.getBoundingClientRect(); zoomAt(Math.exp(-e.deltaY * 0.0015), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+    stage.addEventListener('pointerdown', function (e) { stage.setPointerCapture(e.pointerId); pts[e.pointerId] = { x: e.clientX, y: e.clientY }; last = null; stage.style.cursor = 'grabbing'; });
+    stage.addEventListener('pointermove', function (e) {
+      if (!pts[e.pointerId] || !v.s) return; var p = pts[e.pointerId], ids = Object.keys(pts);
+      if (ids.length === 1) { v.x += e.clientX - p.x; v.y += e.clientY - p.y; apply(); }
+      p.x = e.clientX; p.y = e.clientY;
+      if (ids.length === 2) { var a = pts[ids[0]], b = pts[ids[1]], d = Math.hypot(a.x - b.x, a.y - b.y), r = stage.getBoundingClientRect(); if (last) zoomAt(d / last, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top); last = d; }
+    });
+    function up(e) { delete pts[e.pointerId]; last = null; stage.style.cursor = 'grab'; }
+    stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+    stage.addEventListener('dblclick', function (e) { var r = stage.getBoundingClientRect(); zoomAt(2, e.clientX - r.left, e.clientY - r.top); });
+    root.querySelectorAll('[data-z]').forEach(function (b) { b.addEventListener('click', function () { if (!v.s) return; var r = stage.getBoundingClientRect(), z = b.getAttribute('data-z'); if (z === 'fit') fit(); else zoomAt(z === 'in' ? 1.5 : 1 / 1.5, r.width / 2, r.height / 2); }); });
+    if (!self._esc) { self._esc = function (e) { if (e.key === 'Escape' && self.state.viewer) self.setState({ viewer: false }); }; document.addEventListener('keydown', self._esc); }
+  }
   renderVals() {
     var st = this.state, self = this, side = st.side, lang = st.lang;
     var D = I18N[lang], t = D.t;
@@ -543,6 +589,7 @@ class Component extends DCLogic {
       sideLine: side === '' ? t.sideNone : isP ? t.sideP : t.sideR,
       chipP: chip(isP, '#e8e2d0', '#1a140d'), chipR: chip(isR, '#b3261e', '#fff'),
       pickP: function () { self.setState({ side: 'prusko' }); }, pickR: function () { self.setState({ side: 'rakousko' }); },
+      viewerOn: st.viewer, openViewer: function () { self._errText = t.mapErr; self.setState({ viewer: true }); }, closeViewer: function () { self.setState({ viewer: false }); },
       decOn: isP || isR, decEy: isP ? t.decEyP : t.decEyR, decP1: isP ? t.decP1P : t.decP1R, decP2: isP ? t.decP2P : t.decP2R, decSign: isP ? t.decSignP : t.decSignR,
       decName: nm || '_______________', decNoName: !nm, decSeal: isP ? '/_blob/bbb8964a52d42c01ea25a84643a46152' : '/_blob/ebd70665c0f8c265e58b6094d2f7155f',
       cardP: card(isP, 'background:#1f1b17;color:#efe3c6;border:1px solid #4a4237'), cardR: card(isR, 'background:#7d1f19;color:#fbeee0;border:1px solid #a8453c'),

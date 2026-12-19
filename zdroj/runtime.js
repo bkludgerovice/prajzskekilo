@@ -54,6 +54,7 @@ var DC = (function () {
       walk(tpl.content, inst.renderVals(), frag);
       root.replaceChildren(frag);
       if (id) { var e = document.getElementById(id); if (e) { e.focus(); try { e.setSelectionRange(s0, s1); } catch (x) {} } }
+      if (inst._mounted) { if (inst.componentDidUpdate) inst.componentDidUpdate(); } else { inst._mounted = true; if (inst.componentDidMount) inst.componentDidMount(); }
     }
     window.DCLogic = window.DCLogic || null;
     inst = new Comp({});
