@@ -237,9 +237,9 @@ T['cs'].update(vidEy='Kronika ročníku 2026', vidH='Jak se běželo loni', vidP
 T['pl'].update(vidEy='Kronika edycji 2026', vidH='Jak biegło się rok temu', vidP='Noc, czołówki, punkty odżywcze i długie kilometry wzdłuż granicy. Zobacz, jak wyglądało Prajzské kilo 2026, i wyobraź sobie, że w tym roku na starcie stoisz ty.', vidCap='Prajzské kilo, Anno Domini MMXXVI', vidBtn='Obejrzyj film na YouTube')
 T['en'].update(vidEy='Chronicle of 2026', vidH='How last year’s race went', vidP='Night, head torches, aid stations and long kilometres along the border. See what Prajzské kilo 2026 looked like, and imagine yourself on the start line this year.', vidCap='Prajzské kilo, Anno Domini MMXXVI', vidBtn='Watch the video on YouTube')
 
-T['cs'].update(mapOld='Otevřít celou historickou mapu hranice (cca 11 MB)')
-T['pl'].update(mapOld='Otwórz całą historyczną mapę granicy (ok. 11 MB)')
-T['en'].update(mapOld='Open the full historical border map (approx. 11 MB)')
+T['cs'].update(mapOld='Otevřít celou historickou mapu hranice (cca 4 MB)')
+T['pl'].update(mapOld='Otwórz całą historyczną mapę granicy (ok. 4 MB)')
+T['en'].update(mapOld='Open the full historical border map (approx. 4 MB)')
 
 T['cs'].update(mapOldH='Speciale Delineation (1782):', mapOldTr='„Zvláštní zakreslení hornoslezské zemské hranice spolu s přibližně zachyceným okolím, která byla mezi Jejím Veličenstvem královnou uherskou a českou a Jeho Veličenstvem králem pruským podle definitivní mírové smlouvy uzavřené v Berlíně dne 28. července 1742 vymezena a úplně stanovena komisaři, k tomu oběma vysokými dvory zplnomocněnými a zde podepsanými.“ Rukopisná kopie Pesoldovy mapy s podpisy komisařů.', mapOldSrc='Zdroj: Polská národní knihovna, Polona')
 T['pl'].update(mapOldH='Speciale Delineation (1782):', mapOldTr='„Szczególny rysunek górnośląskiej granicy krajowej wraz z przybliżonym otoczeniem, wytyczonej i ostatecznie ustalonej między Jej Królewską Mością królową węgierską i czeską a Jego Królewską Mością królem pruskim, zgodnie z ostatecznym traktatem pokojowym zawartym w Berlinie 28 lipca 1742 roku, przez komisarzy upoważnionych przez oba wysokie dwory i tu podpisanych.” Rękopiśmienna kopia mapy Pesolda z podpisami komisarzy.', mapOldSrc='Źródło: Biblioteka Narodowa, Polona')
@@ -294,6 +294,6 @@ STEP_CAP['cs']['smlouva']='Definitif-Friedens-Tractat, tisk J. J. Korna, Vratisl
 STEP_CAP['pl']['smlouva']='Definitif-Friedens-Tractat, druk J. J. Korna, Wrocław 1742. Fot.: Deutsches Historisches Museum, Berlin, nr inw. R 57/258.9, licencja CC BY-NC-ND 4.0'
 STEP_CAP['en']['smlouva']='Definitif-Friedens-Tractat, printed by J. J. Korn, Breslau 1742. Photo: Deutsches Historisches Museum, Berlin, inv. no. R 57/258.9, licence CC BY-NC-ND 4.0'
 
-T['cs'].update(mapExplore='Prozkoumat celou mapu', mapHint='Kolečkem myši přibližuj, tažením posouvej.', mapFit='Celá mapa', mapNewTab='Otevřít v nové kartě', mapClose='Zavřít', mapLoading='Načítám mapu (asi 11 MB)…', mapErr='Mapu se nepodařilo načíst. Otevři ji v nové kartě.')
-T['pl'].update(mapExplore='Zbadaj całą mapę', mapHint='Kółkiem myszy przybliżaj, przeciąganiem przesuwaj.', mapFit='Cała mapa', mapNewTab='Otwórz w nowej karcie', mapClose='Zamknij', mapLoading='Wczytuję mapę (ok. 11 MB)…', mapErr='Nie udało się wczytać mapy. Otwórz ją w nowej karcie.')
-T['en'].update(mapExplore='Explore the full map', mapHint='Scroll to zoom, drag to pan.', mapFit='Whole map', mapNewTab='Open in new tab', mapClose='Close', mapLoading='Loading the map (about 11 MB)…', mapErr='The map could not be loaded. Open it in a new tab.')
+T['cs'].update(mapExplore='Prozkoumat celou mapu', mapHint='Kolečkem myši přibližuj, tažením posouvej.', mapFit='Celá mapa', mapNewTab='Otevřít v nové kartě', mapClose='Zavřít', mapLoading='Načítám mapu (asi 4 MB)…', mapErr='Mapu se nepodařilo načíst. Otevři ji v nové kartě.')
+T['pl'].update(mapExplore='Zbadaj całą mapę', mapHint='Kółkiem myszy przybliżaj, przeciąganiem przesuwaj.', mapFit='Cała mapa', mapNewTab='Otwórz w nowej karcie', mapClose='Zamknij', mapLoading='Wczytuję mapę (ok. 4 MB)…', mapErr='Nie udało się wczytać mapy. Otwórz ją w nowej karcie.')
+T['en'].update(mapExplore='Explore the full map', mapHint='Scroll to zoom, drag to pan.', mapFit='Whole map', mapNewTab='Open in new tab', mapClose='Close', mapLoading='Loading the map (about 4 MB)…', mapErr='The map could not be loaded. Open it in a new tab.')
