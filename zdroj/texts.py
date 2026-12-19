@@ -297,3 +297,11 @@ STEP_CAP['en']['smlouva']='Definitif-Friedens-Tractat, printed by J. J. Korn, Br
 T['cs'].update(mapExplore='Prozkoumat celou mapu', mapHint='Kolečkem myši přibližuj, tažením posouvej.', mapFit='Celá mapa', mapNewTab='Otevřít v nové kartě', mapClose='Zavřít', mapLoading='Načítám mapu (asi 4 MB)…', mapErr='Mapu se nepodařilo načíst. Otevři ji v nové kartě.')
 T['pl'].update(mapExplore='Zbadaj całą mapę', mapHint='Kółkiem myszy przybliżaj, przeciąganiem przesuwaj.', mapFit='Cała mapa', mapNewTab='Otwórz w nowej karcie', mapClose='Zamknij', mapLoading='Wczytuję mapę (ok. 4 MB)…', mapErr='Nie udało się wczytać mapy. Otwórz ją w nowej karcie.')
 T['en'].update(mapExplore='Explore the full map', mapHint='Scroll to zoom, drag to pan.', mapFit='Whole map', mapNewTab='Open in new tab', mapClose='Close', mapLoading='Loading the map (about 4 MB)…', mapErr='The map could not be loaded. Open it in a new tab.')
+
+T['cs'].update(cdTitle='Do startu stovky 10. 9. 2027 ve 20:00 zbývá', cdD='dní', cdH='hodin', cdM='minut', cdS='sekund')
+T['pl'].update(cdTitle='Do startu setki 10.09.2027 o 20:00 zostało', cdD='dni', cdH='godzin', cdM='minut', cdS='sekund')
+T['en'].update(cdTitle='Time to the 100 km start, 10 Sep 2027, 8 pm', cdD='days', cdH='hours', cdM='minutes', cdS='seconds')
+
+T['cs'].update(decSave='Stáhnout dekret')
+T['pl'].update(decSave='Pobierz dekret')
+T['en'].update(decSave='Download the decree')

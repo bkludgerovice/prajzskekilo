@@ -77,6 +77,10 @@ a{color:#e0c27a}a:hover{color:#f3dca3}
 <a href="#zavod" style="display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:999px;border:1px solid #6b5a40;color:#efe3c6;text-decoration:none;font-size:20px">{{t.heroCta2}}</a>
 <a href="#proc" style="display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:999px;border:1px solid #6b5a40;color:#efe3c6;text-decoration:none;font-size:20px">{{t.heroCta3}}</a>
 </div>
+<div style="margin-top:30px">
+<p style="margin:0 0 10px;font-size:17px;letter-spacing:.18em;text-transform:uppercase;color:#c9a24a">{{t.cdTitle}}</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><span style="display:flex;flex-direction:column;align-items:center;min-width:78px;padding:10px 8px;border:1px solid #6b5a40;border-radius:6px;background:#1d1812"><span class="goth" data-cd="d" style="font-size:44px;line-height:1;color:#efe3c6">{{cd.d}}</span><span style="margin-top:4px;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#bfae8a">{{t.cdD}}</span></span><span style="display:flex;flex-direction:column;align-items:center;min-width:78px;padding:10px 8px;border:1px solid #6b5a40;border-radius:6px;background:#1d1812"><span class="goth" data-cd="h" style="font-size:44px;line-height:1;color:#efe3c6">{{cd.h}}</span><span style="margin-top:4px;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#bfae8a">{{t.cdH}}</span></span><span style="display:flex;flex-direction:column;align-items:center;min-width:78px;padding:10px 8px;border:1px solid #6b5a40;border-radius:6px;background:#1d1812"><span class="goth" data-cd="m" style="font-size:44px;line-height:1;color:#efe3c6">{{cd.m}}</span><span style="margin-top:4px;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#bfae8a">{{t.cdM}}</span></span><span style="display:flex;flex-direction:column;align-items:center;min-width:78px;padding:10px 8px;border:1px solid #6b5a40;border-radius:6px;background:#1d1812"><span class="goth" data-cd="s" style="font-size:44px;line-height:1;color:#efe3c6">{{cd.s}}</span><span style="margin-top:4px;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#bfae8a">{{t.cdS}}</span></span></div>
+</div>
 </div>
 <div style="flex:1 1 340px;display:flex;flex-direction:column;align-items:center;gap:16px">
 <a href="https://www.bkludgerovice.cz/prajzske-kilo/" target="_blank" rel="noopener" style="display:block"><img src="/_blob/05c5d21d69b0992fdecdec918d8e0030" alt="Prajzské kilo" style="width:360px;max-width:100%;height:auto"></a>
@@ -308,7 +312,7 @@ a{color:#e0c27a}a:hover{color:#f3dca3}
 <p style="margin:12px 0 18px;font-size:20px;line-height:1.55">{{decP2}}</p>
 <p style="margin:0;padding-right:96px;text-align:left;font-size:17px;font-style:italic;color:#5a4a34">{{decSign}}<br>{{t.decDate}}</p>
 <img src="{{decSeal}}" alt="" style="position:absolute;right:30px;bottom:96px;width:104px;height:104px;transform:rotate(-10deg)">
-<div style="margin-top:34px"><a href="https://www.bkludgerovice.cz/prajzske-kilo/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;background:#2a2118;color:#efe3c6;text-decoration:none;font-size:20px;font-weight:600">{{t.decCta}}</a></div>
+<div style="margin-top:34px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center"><a href="https://www.bkludgerovice.cz/prajzske-kilo/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;background:#2a2118;color:#efe3c6;text-decoration:none;font-size:20px;font-weight:600">{{t.decCta}}</a><button type="button" class="chip" onClick="{{saveDecree}}" style="min-height:52px;padding:0 24px;border:1px solid #2a2118;background:transparent;color:#2a2118;font-size:19px;font-weight:600">&#11015; {{t.decSave}}</button></div>
 </div>
 </sc-if>
 <p style="margin:14px auto 44px;font-size:14px;color:#8f8068;text-align:center;max-width:980px">{{t.portrCap}}</p>
@@ -516,7 +520,37 @@ __MAPSVG__
 var I18N = __I18N__;
 class Component extends DCLogic {
   constructor(p) { super(p); this.state = { lang: 'cs', side: '', step: 0, pil: 3, qi: 0, score: 0, part: 0, name: '', seed: 7, viewer: false }; }
-  componentDidMount() { this.bindViewer(); }
+  componentDidMount() { this.bindViewer(); var self = this; if (!this._tick) this._tick = setInterval(function () { var c = self.countdown(); ['d','h','m','s'].forEach(function (k) { document.querySelectorAll('[data-cd="' + k + '"]').forEach(function (e) { e.textContent = c[k]; }); }); }, 1000); }
+  saveDecree(o) {
+    var W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; var g = c.getContext('2d');
+    function img(src) { return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = src; }); }
+    function wrap(text, font, maxW, x, y, lh) { g.font = font; var words = text.split(' '), line = '', lines = []; words.forEach(function (w) { var tst = line ? line + ' ' + w : w; if (g.measureText(tst).width > maxW && line) { lines.push(line); line = w; } else line = tst; }); if (line) lines.push(line); lines.forEach(function (l, i) { g.fillText(l, x, y + i * lh); }); return y + lines.length * lh; }
+    var fonts = document.fonts ? Promise.all([document.fonts.load('700 100px "Grenze Gotisch"'), document.fonts.load('400 40px "EB Garamond"'), document.fonts.load('italic 400 34px "EB Garamond"')]).catch(function () {}) : Promise.resolve();
+    fonts.then(function () { return Promise.all([img('/_blob/8bdcfa16ba91f74736e77aba5bc89592'), img(o.seal), img('/_blob/05c5d21d69b0992fdecdec918d8e0030')]); }).then(function (r) {
+      var paper = r[0], seal = r[1], logo = r[2];
+      g.fillStyle = '#15110c'; g.fillRect(0, 0, W, H);
+      g.fillStyle = '#efe3c6'; g.fillRect(40, 40, W - 80, H - 80);
+      if (paper) { g.save(); g.beginPath(); g.rect(40, 40, W - 80, H - 80); g.clip(); for (var y = 40; y < H - 40; y += paper.height * (620 / paper.width)) for (var x = 40; x < W - 40; x += 620) g.drawImage(paper, x, y, 620, paper.height * (620 / paper.width)); g.restore(); }
+      g.strokeStyle = '#7a5a2a'; g.lineWidth = 3; g.strokeRect(64, 64, W - 128, H - 128); g.lineWidth = 1; g.strokeRect(74, 74, W - 148, H - 148);
+      g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+      if (logo) { var lw = 300, lh = logo.height * lw / logo.width; g.drawImage(logo, (W - lw) / 2, 100, lw, lh); var top = 100 + lh + 40; } else top = 160;
+      g.fillStyle = '#7a5a2a'; g.font = '400 30px "EB Garamond", Georgia, serif'; g.fillText(o.ey.toUpperCase().split('').join('\u200a'), W / 2, top);
+      g.fillStyle = o.accent; g.font = '700 120px "Grenze Gotisch", serif'; g.fillText(o.h, W / 2, top + 125);
+      g.fillStyle = '#2a2118'; var yy = wrap(o.p1, '400 40px "EB Garamond", Georgia, serif', 820, W / 2, top + 215, 54);
+      g.fillStyle = o.accent; g.font = '700 84px "Grenze Gotisch", serif'; g.fillText(o.name, W / 2, yy + 70);
+      g.fillStyle = '#2a2118'; yy = wrap(o.p2, '400 36px "EB Garamond", Georgia, serif', 820, W / 2, yy + 150, 50);
+      g.textAlign = 'left'; g.fillStyle = '#5a4a34'; g.font = 'italic 400 34px "EB Garamond", Georgia, serif'; g.fillText(o.sign, 130, H - 210); g.fillText(o.date, 130, H - 165);
+      if (seal) { g.save(); g.translate(W - 240, H - 250); g.rotate(-0.17); g.drawImage(seal, -110, -110, 220, 220); g.restore(); }
+      g.textAlign = 'center'; g.fillStyle = '#7a5a2a'; g.font = '400 26px "EB Garamond", Georgia, serif'; g.fillText('Prajzské kilo 2027 · prajzskekilo.bkludgerovice.cz', W / 2, H - 92);
+      c.toBlob(function (b) {
+        var f = 'dekret-prajzske-kilo-2027.png';
+        try { var file = new File([b], f, { type: 'image/png' }); if (navigator.canShare && navigator.canShare({ files: [file] }) && /Mobi|Android|iPhone|iPad/.test(navigator.userAgent)) { navigator.share({ files: [file], title: o.h }).catch(function () {}); return; } } catch (e) {}
+        var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = f; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+      }, 'image/png');
+    });
+  }
+  componentWillUnmount() { clearInterval(this._tick); }
+  countdown() { var ms = Math.max(0, Date.parse('2027-09-10T20:00:00+02:00') - Date.now()), s = Math.floor(ms / 1000), p = function (n) { return (n < 10 ? '0' : '') + n; }; return { d: String(Math.floor(s / 86400)), h: p(Math.floor(s / 3600) % 24), m: p(Math.floor(s / 60) % 60), s: p(s % 60) }; }
   componentDidUpdate() { this.bindViewer(); }
   bindViewer() {
     var self = this, root = document.getElementById('mapviewer');
@@ -589,6 +623,8 @@ class Component extends DCLogic {
       sideLine: side === '' ? t.sideNone : isP ? t.sideP : t.sideR,
       chipP: chip(isP, '#e8e2d0', '#1a140d'), chipR: chip(isR, '#b3261e', '#fff'),
       pickP: function () { self.setState({ side: 'prusko' }); }, pickR: function () { self.setState({ side: 'rakousko' }); },
+      cd: this.countdown(),
+      saveDecree: function () { self.saveDecree({ ey: isP ? t.decEyP : t.decEyR, h: t.decH, p1: isP ? t.decP1P : t.decP1R, p2: isP ? t.decP2P : t.decP2R, name: nm || '_______________', sign: isP ? t.decSignP : t.decSignR, date: t.decDate, accent: isP ? '#1a1a1a' : '#a32a22', seal: isP ? '/_blob/bbb8964a52d42c01ea25a84643a46152' : '/_blob/ebd70665c0f8c265e58b6094d2f7155f' }); },
       viewerOn: st.viewer, openViewer: function () { self._errText = t.mapErr; self.setState({ viewer: true }); }, closeViewer: function () { self.setState({ viewer: false }); },
       decOn: isP || isR, decEy: isP ? t.decEyP : t.decEyR, decP1: isP ? t.decP1P : t.decP1R, decP2: isP ? t.decP2P : t.decP2R, decSign: isP ? t.decSignP : t.decSignR,
       decName: nm || '_______________', decNoName: !nm, decSeal: isP ? '/_blob/bbb8964a52d42c01ea25a84643a46152' : '/_blob/ebd70665c0f8c265e58b6094d2f7155f',
