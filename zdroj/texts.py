@@ -236,3 +236,7 @@ T['en'].update(endMottoSrc='Source: sermon by J. F. Burg, Breslau, 15 July 1742 
 T['cs'].update(vidEy='Kronika ročníku 2026', vidH='Jak se běželo loni', vidP='Noc, čelovky, občerstvovačky a dlouhé kilometry podél hranice. Podívej se, jak vypadalo Prajzské kilo 2026, a představ si, že letos stojíš na startu ty.', vidCap='Prajzské kilo, Anno Domini MMXXVI', vidBtn='Přehrát video na YouTube')
 T['pl'].update(vidEy='Kronika edycji 2026', vidH='Jak biegło się rok temu', vidP='Noc, czołówki, punkty odżywcze i długie kilometry wzdłuż granicy. Zobacz, jak wyglądało Prajzské kilo 2026, i wyobraź sobie, że w tym roku na starcie stoisz ty.', vidCap='Prajzské kilo, Anno Domini MMXXVI', vidBtn='Obejrzyj film na YouTube')
 T['en'].update(vidEy='Chronicle of 2026', vidH='How last year’s race went', vidP='Night, head torches, aid stations and long kilometres along the border. See what Prajzské kilo 2026 looked like, and imagine yourself on the start line this year.', vidCap='Prajzské kilo, Anno Domini MMXXVI', vidBtn='Watch the video on YouTube')
+
+T['cs'].update(mapOld='Otevřít celou historickou mapu hranice (cca 11 MB)')
+T['pl'].update(mapOld='Otwórz całą historyczną mapę granicy (ok. 11 MB)')
+T['en'].update(mapOld='Open the full historical border map (approx. 11 MB)')
