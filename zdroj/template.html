@@ -543,6 +543,26 @@ class Component extends DCLogic {
     try { fetch(LIVE_URL, { mode: 'cors' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d && d.strany) self.setState({ live: { p: d.strany.prusko || 0, r: d.strany.rakousko || 0 } }); }).catch(function () {}); } catch (e) {}
     if (!this._liveT) this._liveT = setInterval(function () { self.loadLive(); }, 120000);
   }
+  stampSound() {
+    // Zvuk pečetidla syntetizovaný přímo v prohlížeči (Web Audio), bez cizí nahrávky. Hraje jen po kliknutí návštěvníka.
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      var ctx = this._ac || (this._ac = new AC()); if (ctx.state === 'suspended') ctx.resume();
+      var t0 = ctx.currentTime + 0.24, sr = ctx.sampleRate;
+      // tupý úder dřevěné rukojeti do stolu
+      var o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine';
+      o.frequency.setValueAtTime(150, t0); o.frequency.exponentialRampToValueAtTime(48, t0 + 0.12);
+      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.9, t0 + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.22);
+      o.connect(g); g.connect(ctx.destination); o.start(t0); o.stop(t0 + 0.25);
+      // krátké „cvaknutí“ a zmáčknutí vosku (filtrovaný šum)
+      var n = Math.floor(sr * 0.12), buf = ctx.createBuffer(1, n, sr), d = buf.getChannelData(0);
+      for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+      var src = ctx.createBufferSource(); src.buffer = buf;
+      var f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1400; f.Q.value = 0.9;
+      var g2 = ctx.createGain(); g2.gain.value = 0.35;
+      src.connect(f); f.connect(g2); g2.connect(ctx.destination); src.start(t0);
+    } catch (e) {}
+  }
   saveDecree(o) {
     var W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; var g = c.getContext('2d');
     function img(src) { return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = src; }); }
@@ -657,7 +677,7 @@ class Component extends DCLogic {
       isP: isP, isR: isR,
       sideLine: side === '' ? t.sideNone : isP ? t.sideP : t.sideR,
       chipP: chip(isP, '#e8e2d0', '#1a140d'), chipR: chip(isR, '#b3261e', '#fff'),
-      pickP: function () { self.setState({ side: 'prusko' }); }, pickR: function () { self.setState({ side: 'rakousko' }); },
+      pickP: function () { if (self.state.side !== 'prusko') self.stampSound(); self.setState({ side: 'prusko' }); }, pickR: function () { if (self.state.side !== 'rakousko') self.stampSound(); self.setState({ side: 'rakousko' }); },
       cd: this.countdown(),
       saveDecree: function () { self.saveDecree({ ey: isP ? t.decEyP : t.decEyR, h: t.decH, p1: isP ? t.decP1P : t.decP1R, p2: isP ? t.decP2P : t.decP2R, name: nm || '_______________', sign: isP ? t.decSignP : t.decSignR, date: t.decDate, accent: isP ? '#1a1a1a' : '#a32a22', seal: isP ? '/_blob/bbb8964a52d42c01ea25a84643a46152' : '/_blob/ebd70665c0f8c265e58b6094d2f7155f' }); },
       viewerOn: st.viewer, openViewer: function () { self._errText = t.mapErr; self.setState({ viewer: true }); }, closeViewer: function () { self.setState({ viewer: false }); },
