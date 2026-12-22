@@ -1,0 +1,48 @@
+name: Nahrání webu na Wedos
+# Při každé změně ve větvi main nahraje web na https://prajzskekilo.bkludgerovice.cz/ (hosting Wedos, FTP).
+# Přístupy jsou jen v GitHubu: Settings → Secrets and variables → Actions → FTP_SERVER, FTP_USERNAME, FTP_PASSWORD.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: nasazeni
+  cancel-in-progress: false
+
+jobs:
+  nahrat:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kontrola přístupů
+        id: kontrola
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          if [ -z "$FTP_SERVER" ] || [ -z "$FTP_USERNAME" ] || [ -z "$FTP_PASSWORD" ]; then
+            echo "::warning::V GitHubu chybí FTP přístupy (FTP_SERVER, FTP_USERNAME, FTP_PASSWORD) – web se nenahrál."
+            echo "ok=0" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=1" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.kontrola.outputs.ok == '1'
+      - name: Nahrání na Wedos
+        if: steps.kontrola.outputs.ok == '1'
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./
+          server-dir: ./
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            zdroj/**
+            README.md
+            CNAME
+            .nojekyll
