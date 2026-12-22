@@ -1,0 +1,5 @@
+# Přesměrování z http na https (web běží na Wedosu, certifikát zřídila M. Zapletalová)
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

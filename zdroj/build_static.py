@@ -55,6 +55,12 @@ os.makedirs(OUT+'/img')
 open(OUT+'/index.html','w',encoding='utf-8').write(html)
 for f in used: shutil.copy('../assets/'+f, OUT+'/img/'+f)
 shutil.copy('../assets/sdileni.jpg', OUT+'/img/sdileni.jpg')
+open(OUT+'/.htaccess','w').write("""# Přesměrování z http na https (web běží na Wedosu, certifikát zřídila M. Zapletalová)
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+""")
 open(OUT+'/CNAME','w').write('prajzskekilo.bkludgerovice.cz\n')
 open(OUT+'/.nojekyll','w').write('')
 print('ok',len(html),sorted(used))
