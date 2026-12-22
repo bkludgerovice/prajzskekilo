@@ -334,6 +334,6 @@ T['cs'].update(predtim='Předtím', dorPredtim='rada slezského vrchního úřad
 T['pl'].update(predtim='Wcześniej', dorPredtim='radca śląskiego urzędu zwierzchniego we Wrocławiu; gdy Fryderyk II w styczniu 1741 zajął miasto, musiał 4.01. je opuścić', dorTwist='Półtora roku później wytyczał granicę naprzeciw komisarza tego samego króla, którego oficerowie wydalili go z Wrocławia. A gdy było po wszystkim, zwierzył się Nüßlerowi, że dostał z Wiednia „ein hartes Rescript”, czyli surowe pismo.', dorTwistSrc='Źródła:')
 T['en'].update(predtim='Before', dorPredtim='councillor of the Silesian Oberamt in Breslau; when Frederick II took the city in January 1741, he had to leave on 4 January', dorTwist='A year and a half later he was marking out the border opposite a commissioner of the very king whose officers had sent him out of Breslau. And when it was done, he confided to Nüßler that Vienna had sent him “ein hartes Rescript”, a stern reprimand.', dorTwistSrc='Sources:')
 
-T['cs'].update(dorVek='neznámý, podle Büschinga starší muž')
-T['pl'].update(dorVek='nieznany, według Büschinga człowiek starszy')
-T['en'].update(dorVek='unknown; Büsching describes him as an older man')
+T['cs'].update(dorVek='o mnoho let starší než Nüßler, přesný neznáme (Büsching)')
+T['pl'].update(dorVek='o wiele lat starszy od Nüßlera, dokładny nieznany (Büsching)')
+T['en'].update(dorVek='many years older than Nüßler; exact age unknown (Büsching)')
