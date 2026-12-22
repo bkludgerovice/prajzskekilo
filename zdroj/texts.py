@@ -313,3 +313,7 @@ T['en'].update(liveH='Balance of power, live', liveWait='Registration is not ope
 T['cs'].update(nusOdm='žádná, jen přídavek 200 tolarů ročně (od 1743)', nusKing='Vytyčil králi hranici a doufal v místo ve finanční správě. Fridrich II. mu ale vzkázal, ať je rád za to, co má:', nusKingTr='ať je spokojen s naposledy obdrženým přídavkem.', nusKingSrc='Zdroj: Allgemeine Deutsche Biographie 24 (1887), s. 62–64, heslo Nüßler')
 T['pl'].update(nusOdm='żadna, tylko dodatek 200 talarów rocznie (od 1743)', nusKing='Wytyczył królowi granicę i liczył na posadę w zarządzie finansów. Fryderyk II odpisał mu jednak, by cieszył się tym, co ma:', nusKingTr='niech będzie zadowolony z ostatnio otrzymanego dodatku.', nusKingSrc='Źródło: Allgemeine Deutsche Biographie 24 (1887), s. 62–64, hasło Nüßler')
 T['en'].update(nusOdm='none, only an allowance of 200 thalers a year (from 1743)', nusKing='He marked out the border for his king and hoped for a post in the finance administration. Frederick II simply told him to be glad of what he had:', nusKingTr='let him be content with the allowance he last received.', nusKingSrc='Source: Allgemeine Deutsche Biographie 24 (1887), pp. 62–64, entry Nüßler')
+
+T['cs'].update(nusPortrait='Podobizna: J. Bennewitz, Eine preussische Karriere (Weißensee 1996), frontispis.')
+T['pl'].update(nusPortrait='Portret: J. Bennewitz, Eine preussische Karriere (Weißensee 1996), frontyspis.')
+T['en'].update(nusPortrait='Portrait: J. Bennewitz, Eine preussische Karriere (Weißensee 1996), frontispiece.')
