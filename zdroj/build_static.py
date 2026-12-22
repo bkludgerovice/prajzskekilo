@@ -28,7 +28,12 @@ html=f'''<!doctype html>
 <meta name="description" content="Noční ultratrail 100 km a tratě 50 a 30 km po hranici z roku 1742. Ludgeřovice, 10.–11. září 2027 – přesně 285 let poté.">
 <meta property="og:title" content="Prajzské kilo – Závod na hranicích dějin">
 <meta property="og:description" content="Noční ultratrail po hranici z roku 1742. Vyber si stranu: za pruského krále, nebo za Marii Terezii.">
-<meta property="og:image" content="https://prajzskekilo.bkludgerovice.cz/img/logo_text.png">
+<meta property="og:image" content="https://prajzskekilo.bkludgerovice.cz/img/sdileni.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hraniční sloup mezi Fridrichem II. a Marií Terezií – Prajzské kilo 2027">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://prajzskekilo.bkludgerovice.cz/">
 <link rel="icon" href="img/logo.png">
 {helmet}
@@ -49,6 +54,7 @@ if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT+'/img')
 open(OUT+'/index.html','w',encoding='utf-8').write(html)
 for f in used: shutil.copy('../assets/'+f, OUT+'/img/'+f)
+shutil.copy('../assets/sdileni.jpg', OUT+'/img/sdileni.jpg')
 open(OUT+'/CNAME','w').write('prajzskekilo.bkludgerovice.cz\n')
 open(OUT+'/.nojekyll','w').write('')
 print('ok',len(html),sorted(used))
