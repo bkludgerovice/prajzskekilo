@@ -317,3 +317,7 @@ T['en'].update(nusOdm='none, only an allowance of 200 thalers (from 1743)', nusK
 T['cs'].update(nusPortrait='Podobizna: J. Bennewitz, Eine preussische Karriere (Weißensee 1996), frontispis.')
 T['pl'].update(nusPortrait='Portret: J. Bennewitz, Eine preussische Karriere (Weißensee 1996), frontyspis.')
 T['en'].update(nusPortrait='Portrait: J. Bennewitz, Eine preussische Karriere (Weißensee 1996), frontispiece.')
+
+T['cs'].update(vek='Věk', nusVek='42 let (narozen 8. 5. 1700 v Zaháni)')
+T['pl'].update(vek='Wiek', nusVek='42 lata (ur. 8.05.1700 w Żaganiu)')
+T['en'].update(vek='Age', nusVek='42 (born 8 May 1700 in Sagan, today Żagań)')
