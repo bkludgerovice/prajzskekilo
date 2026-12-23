@@ -341,3 +341,7 @@ T['en'].update(dorVek='many years older than Nüßler; exact age unknown (Büsch
 T['cs'].update(sloupNote='Rakouská cedule vychází z dobového návrhu, který se dochoval v Zemském archivu v Opavě (Královský úřad Opava, inv. č. 1298). Podobu pruské cedule zatím neznáme. Sloupy obou stran nesly plech s iniciálami svého panovníka (hraniční recess 1743, s. 3).')
 T['pl'].update(sloupNote='Tabliczka austriacka opiera się na ówczesnym projekcie zachowanym w Archiwum Krajowym w Opawie (Urząd Królewski w Opawie, nr inw. 1298). Wyglądu tabliczki pruskiej na razie nie znamy. Słupy obu stron miały blachę z inicjałami swojego władcy (recess graniczny 1743, s. 3).')
 T['en'].update(sloupNote='The Austrian plate is based on a period design preserved in the Provincial Archives in Opava (Royal Office Opava, inv. no. 1298). We do not yet know what the Prussian plate looked like. Posts of both sides carried a metal plate with their own ruler’s initials (boundary recess 1743, p. 3).')
+
+T['cs'].update(ceduleCap='Dochovaná rakouská cedule M·T·R·I·H·B·R (Zemský archiv v Opavě, Královský úřad Opava, inv. č. 1298)')
+T['pl'].update(ceduleCap='Zachowana tabliczka austriacka M·T·R·I·H·B·R (Archiwum Krajowe w Opawie, Urząd Królewski w Opawie, nr inw. 1298)')
+T['en'].update(ceduleCap='The surviving Austrian plate M·T·R·I·H·B·R (Provincial Archives in Opava, Royal Office Opava, inv. no. 1298)')

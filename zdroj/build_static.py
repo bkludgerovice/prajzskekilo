@@ -8,7 +8,7 @@ BLOB={'e6aea9d4d23861cf72fa9857281cd790':'medaile.png','3eb5f43aeebdc675b76a10e2
 'a618a33f444a51b05b766d5aaf4d7ae2':'mapa_kravare.jpg','15ef90563e45b26e1291b56ffdab54e7':'mapa_hlucin.jpg',
 '08247da6ed30d20f5ee95ce3e801f52d':'kazani.png','0942922a21f2eca19386e1267cdcfd1e':'kazani_titul.jpg',
 '8bdcfa16ba91f74736e77aba5bc89592':'papir.jpg','32f78900215338278f30c0aa798ccb38':'sloup.png',
-'05c5d21d69b0992fdecdec918d8e0030':'logo_text.png','d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0':'erb_dorsch.jpg','5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e':'portret_nusler.jpg','8de3ee839b8d0f7f0936d683ba80c7e2':'portret_mt.jpg',
+'05c5d21d69b0992fdecdec918d8e0030':'logo_text.png','d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0':'erb_dorsch.jpg','ce0ce0ce0ce0ce0ce0ce0ce0ce0ce0ce':'cedule_rakouska.jpg','5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e':'portret_nusler.jpg','8de3ee839b8d0f7f0936d683ba80c7e2':'portret_mt.jpg',
 'cb02e58c6dccfc91a41337113e435c5c':'portret_f2.jpg','60959e72b2591781d01675aaba017ddb':'video_2026.jpg','0c5bacb9a44c4af599250c6ad4aa78c6':'smlouva_1742_titul.jpg','6a9b0782dedb982a07b4ac2a6cc8abf1':'mapa_speciale_delineation_1782.jpg','595251387f91b8be0dcc5ecaecf9ce52':'znak_ludgerovice.png','33f441de3b011155a57c605d2a2b1554':'znak_kozmice.png','4e665bce290f0d7b984663920be18cbc':'znak_kravare.png','51ff31fc649a19596760082e8389988f':'znak_chlebicov.png','45e260de5941c6773a35ab97d71c861f':'znak_bolatice.png','602544f68bd7b01f24158b6634f42293':'znak_slezska_ostrava.png'}
 used=set()
 def rb(m):
