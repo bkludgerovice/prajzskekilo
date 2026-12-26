@@ -381,3 +381,28 @@ ZAREKOU = {
 T['cs'].update(k1more='Číst celý příběh', k1less='Skrýt příběh')
 T['pl'].update(k1more='Czytaj całą historię', k1less='Zwiń historię')
 T['en'].update(k1more='Read the whole story', k1less='Hide the story')
+
+# Blok „Jak se běží o hranici“ hned za úvodem (26. 12. 2026, znění schválil David).
+T['cs'].update(heroRole='V roce 1742 vytyčila hranici komise. V roce 2027 ji vytyčíš ty.', jakEy='Hra závodu', jakH='Jak se běží o hranici')
+T['pl'].update(heroRole='W 1742 roku granicę wytyczyła komisja. W 2027 roku wytyczysz ją ty.', jakEy='Gra biegu', jakH='Jak biegnie się o granicę')
+T['en'].update(heroRole='In 1742 a commission marked out the border. In 2027 you will.', jakEy='The game of the race', jakH='How the race for the border works')
+JAK = {
+ 'cs': [
+  ('1','Staneš se hraniční komisí','Registrací získáš glejt, který tě opravňuje hranici vytyčit.','Glejt','#glejt'),
+  ('2','Vybereš si stranu','Poběžíš za Fridricha II., nebo za Marii Terezii.','Tvoje strana','#strana'),
+  ('3','Vytyčíš hranici','Komise ji v roce 1742 značila sloupy. I ty dostaneš svůj, s vlastním číslem.','Tvůj sloup','#sloup'),
+  ('4','Strany se utkají','Vyhrává ta s rychlejším mediánem, takže se počítá každý běžec.','Pravidla','#strana'),
+ ],
+ 'pl': [
+  ('1','Zostaniesz komisją graniczną','Rejestracją zdobywasz glejt, który uprawnia cię do wytyczenia granicy.','Glejt','#glejt'),
+  ('2','Wybierzesz stronę','Pobiegniesz za Fryderyka II albo za Marię Teresę.','Twoja strona','#strana'),
+  ('3','Wytyczysz granicę','Komisja w 1742 roku oznaczała ją słupami. Ty też dostaniesz swój, z własnym numerem.','Twój słup','#sloup'),
+  ('4','Strony się zmierzą','Wygrywa ta z szybszą medianą, więc liczy się każdy biegacz.','Zasady','#strana'),
+ ],
+ 'en': [
+  ('1','You become the border commission','By registering you receive a charter that entitles you to mark out the border.','Charter','#glejt'),
+  ('2','You choose your side','You will run for Frederick II or for Maria Theresa.','Your side','#strana'),
+  ('3','You mark out the border','In 1742 the commission marked it with pillars. You will get your own, with its own number.','Your pillar','#sloup'),
+  ('4','The sides face off','The side with the faster median wins, so every runner counts.','Rules','#strana'),
+ ],
+}
