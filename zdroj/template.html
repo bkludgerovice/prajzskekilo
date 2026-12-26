@@ -27,6 +27,7 @@ a{color:#e0c27a}a:hover{color:#f3dca3}
 .decree{animation:unroll .7s ease-out .25s both}
 @media (prefers-reduced-motion: reduce){.stamp,.decree{animation:none}}
 .arm{transition:transform .15s}.arm:hover{transform:translateY(-3px) rotate(-1deg)}
+.jak{transition:transform .15s}.jak:hover{transform:translateY(-3px);color:#2a2118}
 .zr{cursor:pointer;font:inherit;color:#efe3c6;background:none;border:none;width:100%;text-align:left;display:flex;align-items:baseline;gap:14px;padding:14px 4px;min-height:52px}
 .zr:hover,.zr:focus-visible{color:#f3dca3}
 .zrb{padding:0 4px 18px 86px;max-width:760px}
@@ -75,7 +76,8 @@ a{color:#e0c27a}a:hover{color:#f3dca3}
 <p style="margin:0 0 18px;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:#c9a24a">{{t.heroEyebrow}}</p>
 <p style="margin:0 0 14px"><span style="display:inline-block;padding:6px 14px;border:1px solid #6b5a40;border-radius:999px;font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:#e4d6b4">{{t.heroBadge}}</span></p>
 <h1 class="goth" style="margin:0;font-size:92px;line-height:.95;color:#efe3c6">{{t.heroH1}}</h1>
-<p style="margin:28px 0 0;font-size:26px;line-height:1.45;max-width:660px;color:#e4d6b4">{{t.heroP}} <strong style="color:#fff">{{t.heroPStrong}}</strong></p>
+<p class="goth" style="margin:24px 0 0;font-size:34px;line-height:1.2;max-width:660px;color:#f3dca3">{{t.heroRole}}</p>
+<p style="margin:16px 0 0;font-size:26px;line-height:1.45;max-width:660px;color:#e4d6b4">{{t.heroP}} <strong style="color:#fff">{{t.heroPStrong}}</strong></p>
 <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:36px">
 <a href="https://www.bkludgerovice.cz/prajzske-kilo/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:56px;padding:0 32px;border-radius:999px;background:{{accent}};color:{{accentInk}};text-decoration:none;font-size:21px;font-weight:600">{{t.heroCta}}</a>
 <a href="#zavod" style="display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:999px;border:1px solid #6b5a40;color:#efe3c6;text-decoration:none;font-size:20px">{{t.heroCta2}}</a>
@@ -93,6 +95,24 @@ a{color:#e0c27a}a:hover{color:#f3dca3}
 <button class="chip" onClick="{{pickP}}" aria-pressed="{{isP}}" style="{{chipP}}"><img src="/_blob/94627f99185075f32ce94c4d9c2a47f4" alt="" style="width:38px;height:43px"><span style="display:flex;flex-direction:column;align-items:flex-start;line-height:1.1"><span style="font-size:19px;font-weight:600">{{t.btnP}}</span><span style="font-size:14px;letter-spacing:.1em;text-transform:uppercase;opacity:.85">{{t.btnPc}}</span></span></button>
 <button class="chip" onClick="{{pickR}}" aria-pressed="{{isR}}" style="{{chipR}}"><img src="/_blob/97ee4317dd524172e0f85ab42c10230d" alt="" style="width:38px;height:43px"><span style="display:flex;flex-direction:column;align-items:flex-start;line-height:1.1"><span style="font-size:19px;font-weight:600">{{t.btnR}}</span><span style="font-size:14px;letter-spacing:.1em;text-transform:uppercase;opacity:.85">{{t.btnRc}}</span></span></button>
 </div>
+</div>
+</div>
+</section>
+
+<!-- JAK SE BĚŽÍ O HRANICI -->
+<section id="jak" class="paper" style="color:#2a2118;border-bottom:1px solid #c9b48a">
+<div class="wrap" style="padding-top:64px;padding-bottom:64px">
+<p style="margin:0;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:#7a5a2a">{{t.jakEy}}</p>
+<h2 class="goth" style="margin:8px 0 26px;font-size:56px;line-height:1">{{t.jakH}}</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px">
+<sc-for list="{{jak}}" as="j" hint-placeholder-count="4">
+<a href="{{j.href}}" class="jak" style="display:flex;flex-direction:column;gap:8px;padding:22px 22px 18px;border:1px solid #c9b48a;border-radius:6px;background:rgba(255,255,255,.35);color:#2a2118;text-decoration:none">
+<span class="goth" style="font-size:44px;line-height:1;color:#7a1f14">{{j.num}}</span>
+<span class="goth" style="font-size:28px;line-height:1.1">{{j.title}}</span>
+<span style="font-size:19px;line-height:1.45;flex:1">{{j.text}}</span>
+<span style="font-size:17px;font-weight:600;color:#7a5a2a">{{j.more}} ↓</span>
+</a>
+</sc-for>
 </div>
 </div>
 </section>
@@ -730,7 +750,7 @@ class Component extends DCLogic {
       sideLine: side === '' ? t.sideNone : isP ? t.sideP : t.sideR,
       chipP: chip(isP, '#e8e2d0', '#1a140d'), chipR: chip(isR, '#b3261e', '#fff'),
       pickP: function () { if (self.state.side !== 'prusko') self.stampSound(); self.setState({ side: 'prusko' }); }, pickR: function () { if (self.state.side !== 'rakousko') self.stampSound(); self.setState({ side: 'rakousko' }); },
-      cd: this.countdown(), k1open: st.k1, k1closed: !st.k1, k1exp: st.k1 ? 'true' : 'false', k1toggle: function () { var was = self.state.k1; self.setState({ k1: !was }); if (was) { var e = document.getElementById('proc'); if (e && e.scrollIntoView) e.scrollIntoView(); } }, zarekou: zarekouV,
+      cd: this.countdown(), jak: D.jak, k1open: st.k1, k1closed: !st.k1, k1exp: st.k1 ? 'true' : 'false', k1toggle: function () { var was = self.state.k1; self.setState({ k1: !was }); if (was) { var e = document.getElementById('proc'); if (e && e.scrollIntoView) e.scrollIntoView(); } }, zarekou: zarekouV,
       saveDecree: function () { self.saveDecree({ ey: isP ? t.decEyP : t.decEyR, h: t.decH, p1: isP ? t.decP1P : t.decP1R, p2: isP ? t.decP2P : t.decP2R, name: nm || '_______________', sign: isP ? t.decSignP : t.decSignR, date: t.decDate, accent: isP ? '#1a1a1a' : '#a32a22', seal: isP ? '/_blob/bbb8964a52d42c01ea25a84643a46152' : '/_blob/ebd70665c0f8c265e58b6094d2f7155f' }); },
       viewerOn: st.viewer, openViewer: function () { self._errText = t.mapErr; self.setState({ viewer: true }); }, closeViewer: function () { self.setState({ viewer: false }); },
       decOn: isP || isR, decEy: isP ? t.decEyP : t.decEyR, decP1: isP ? t.decP1P : t.decP1R, decP2: isP ? t.decP2P : t.decP2R, decSign: isP ? t.decSignP : t.decSignR,
