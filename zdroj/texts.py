@@ -376,3 +376,8 @@ ZAREKOU = {
   ('1784','Pots for three kreuzers','The potters of Hlučín sold in Austria for a duty of three kreuzers. When potters from Bohumín wanted to enter Prussian markets in 1793, the Hlučín potters did not object.','H. Fechner 1886, p. 550'),
  ],
 }
+
+# Kapitola I sbalená pod tlačítko (26. 12. 2026): vidět zůstává nadpis, úvod, pruhy a závěr.
+T['cs'].update(k1more='Číst celý příběh', k1less='Skrýt příběh')
+T['pl'].update(k1more='Czytaj całą historię', k1less='Zwiń historię')
+T['en'].update(k1more='Read the whole story', k1less='Hide the story')
