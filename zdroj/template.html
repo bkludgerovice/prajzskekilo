@@ -27,6 +27,10 @@ a{color:#e0c27a}a:hover{color:#f3dca3}
 .decree{animation:unroll .7s ease-out .25s both}
 @media (prefers-reduced-motion: reduce){.stamp,.decree{animation:none}}
 .arm{transition:transform .15s}.arm:hover{transform:translateY(-3px) rotate(-1deg)}
+.zr{cursor:pointer;font:inherit;color:#efe3c6;background:none;border:none;width:100%;text-align:left;display:flex;align-items:baseline;gap:14px;padding:14px 4px;min-height:52px}
+.zr:hover,.zr:focus-visible{color:#f3dca3}
+.zrb{padding:0 4px 18px 86px;max-width:760px}
+@media (max-width:560px){.zrb{padding-left:4px}}
 </style>
 </helmet>
 <div style="font-family:'EB Garamond',Georgia,serif;color:#efe3c6;background:#15110c;min-height:100vh">
@@ -160,6 +164,36 @@ a{color:#e0c27a}a:hover{color:#f3dca3}
 <p style="margin:0 0 14px;font-size:21px;line-height:1.6">{{t.k1p8}}</p>
 <p class="goth" style="margin:26px 0 0;font-size:34px;line-height:1.25;color:#5a3a14;white-space:pre-line">{{t.k1end}}</p>
 </div>
+</div>
+</div>
+</section>
+
+<!-- I b: HLUČÍNŠTÍ ZA ŘEKOU (rozklikávací) -->
+<section id="zareku" style="background:#1d1812;border-bottom:1px solid #3a3025">
+<div class="wrap" style="padding-top:64px;padding-bottom:64px">
+<div style="max-width:860px">
+<p style="margin:0;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:#c9a24a">{{t.zrEy}}</p>
+<h2 class="goth" style="margin:8px 0 14px;font-size:56px;line-height:1">{{t.zrH}}</h2>
+<p style="margin:0 0 22px;font-size:23px;line-height:1.45;color:#e4d6b4">{{t.zrLead}}</p>
+<p style="margin:0 0 10px;font-size:17px;font-style:italic;color:#c9a24a">{{t.zrHint}}</p>
+<div style="border-bottom:1px solid #3a3025">
+<sc-for list="{{zarekou}}" as="z" hint-placeholder-count="6">
+<div style="border-top:1px solid #3a3025">
+<button class="zr" onClick="{{z.pick}}" aria-expanded="{{z.exp}}">
+<span class="goth" style="font-size:28px;color:#e0c27a;min-width:68px">{{z.year}}</span>
+<span style="flex:1;font-size:22px;font-weight:600;line-height:1.25">{{z.title}}</span>
+<span aria-hidden="true" style="{{z.pmStyle}}">+</span>
+</button>
+<sc-if value="{{z.on}}">
+<div class="zrb">
+<p style="margin:0 0 8px;font-size:21px;line-height:1.5;color:#efe3c6">{{z.text}}</p>
+<p style="margin:0;font-size:16px;font-style:italic;color:#b9a888">{{z.src}}</p>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+<p style="margin:26px 0 0;font-size:22px;line-height:1.45;font-weight:600;color:#efe3c6">{{t.zrEnd}}</p>
 </div>
 </div>
 </section>
@@ -541,7 +575,7 @@ __MAPSVG__
 var I18N = __I18N__;
 var LIVE_URL = 'https://eshop.bkludgerovice.cz/registrace/prajzske-kilo-2027/strany';
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { lang: 'cs', side: '', step: 0, pil: 3, qi: 0, score: 0, part: 0, name: '', seed: 7, viewer: false, live: null }; }
+  constructor(p) { super(p); this.state = { lang: 'cs', side: '', step: 0, pil: 3, qi: 0, score: 0, part: 0, name: '', seed: 7, viewer: false, live: null, zr: -1 }; }
   componentDidMount() { this.bindViewer(); var self = this; this.loadLive(); if (!this._tick) this._tick = setInterval(function () { var c = self.countdown(); ['d','h','m','s'].forEach(function (k) { document.querySelectorAll('[data-cd="' + k + '"]').forEach(function (e) { e.textContent = c[k]; }); }); }, 1000); }
   loadLive() {
     var self = this; if (this._liveAt && Date.now() - this._liveAt < 55000) return; this._liveAt = Date.now();
@@ -657,6 +691,7 @@ class Component extends DCLogic {
         postStyle: 'display:flex;align-items:flex-start;justify-content:center;width:' + (p.who === 'both' ? 92 : 64) + 'px;height:96px;padding-top:12px;box-sizing:border-box;background:' + bg + ';color:' + ink + ';font-weight:600;font-size:16px;border:2px solid ' + (on ? '#f3dca3' : '#3a3025') + ';box-shadow:' + (on ? '0 0 0 4px rgba(243,220,163,.35)' : 'none') + ';border-radius:4px 4px 0 0' };
     });
     var pl = D.pillars[st.pil];
+    var zarekouV = D.zarekou.map(function (z, i) { var on = i === st.zr; return { year: z.year, title: z.title, text: z.text, src: z.src, on: on, exp: on ? 'true' : 'false', pick: function () { self.setState({ zr: on ? -1 : i }); }, pmStyle: 'font-size:26px;line-height:1;color:#c9a24a;display:inline-block;transition:transform .2s;transform:rotate(' + (on ? 45 : 0) + 'deg)' }; });
     var qs = D.quiz;
     var answer = function (pts) { return function () { var sc = st.score + pts, qi = st.qi + 1; var u = { qi: qi, score: sc }; if (qi >= 3) { u.side = sc >= 2 ? 'prusko' : 'rakousko'; } self.setState(u); }; };
     var qi = Math.min(st.qi, 2);
@@ -683,7 +718,7 @@ class Component extends DCLogic {
       sideLine: side === '' ? t.sideNone : isP ? t.sideP : t.sideR,
       chipP: chip(isP, '#e8e2d0', '#1a140d'), chipR: chip(isR, '#b3261e', '#fff'),
       pickP: function () { if (self.state.side !== 'prusko') self.stampSound(); self.setState({ side: 'prusko' }); }, pickR: function () { if (self.state.side !== 'rakousko') self.stampSound(); self.setState({ side: 'rakousko' }); },
-      cd: this.countdown(),
+      cd: this.countdown(), zarekou: zarekouV,
       saveDecree: function () { self.saveDecree({ ey: isP ? t.decEyP : t.decEyR, h: t.decH, p1: isP ? t.decP1P : t.decP1R, p2: isP ? t.decP2P : t.decP2R, name: nm || '_______________', sign: isP ? t.decSignP : t.decSignR, date: t.decDate, accent: isP ? '#1a1a1a' : '#a32a22', seal: isP ? '/_blob/bbb8964a52d42c01ea25a84643a46152' : '/_blob/ebd70665c0f8c265e58b6094d2f7155f' }); },
       viewerOn: st.viewer, openViewer: function () { self._errText = t.mapErr; self.setState({ viewer: true }); }, closeViewer: function () { self.setState({ viewer: false }); },
       decOn: isP || isR, decEy: isP ? t.decEyP : t.decEyR, decP1: isP ? t.decP1P : t.decP1R, decP2: isP ? t.decP2P : t.decP2R, decSign: isP ? t.decSignP : t.decSignR,
