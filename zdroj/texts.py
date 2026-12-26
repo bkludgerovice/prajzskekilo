@@ -345,3 +345,34 @@ T['en'].update(sloupNote='The Austrian plate is based on a period design preserv
 T['cs'].update(ceduleCap='Dochovaná rakouská cedule M·T·R·I·H·B·R (Zemský archiv v Opavě, Královský úřad Opava, inv. č. 1298)')
 T['pl'].update(ceduleCap='Zachowana tabliczka austriacka M·T·R·I·H·B·R (Archiwum Krajowe w Opawie, Urząd Królewski w Opawie, nr inw. 1298)')
 T['en'].update(ceduleCap='The surviving Austrian plate M·T·R·I·H·B·R (Provincial Archives in Opava, Royal Office Opava, inv. no. 1298)')
+
+# Vložená kapitola „Hlučínští za řekou“ (26. 12. 2026): rozklikávací příběhy o životě přes hranici po roce 1742.
+T['cs'].update(zrEy='Život na hranici', zrH='Hlučínští za řekou', zrLead='Hranice na Opavě rozdělila dva státy. Lidi tak docela ne: pole, trhy i poutě zůstaly na druhém břehu.', zrHint='Šest krátkých příběhů z pramenů. Otevři si, který chceš.', zrEnd='Hranice tu stála 178 let. Lidé přes ni chodili celou dobu. Ty ji poběžíš podél.')
+T['pl'].update(zrEy='Życie na granicy', zrH='Hulczynianie za rzeką', zrLead='Granica na Opawie rozdzieliła dwa państwa. Ludzi nie do końca: pola, targi i pielgrzymki zostały na drugim brzegu.', zrHint='Sześć krótkich historii ze źródeł. Otwórz tę, którą chcesz.', zrEnd='Granica stała tu 178 lat. Ludzie chodzili przez nią przez cały ten czas. Ty pobiegniesz wzdłuż niej.')
+T['en'].update(zrEy='Life on the border', zrH='The Hlučín folk across the river', zrLead='The border on the Opava river divided two states. The people, not quite: fields, markets and pilgrimages stayed on the other bank.', zrHint='Six short stories from the sources. Open the one you like.', zrEnd='The border stood here for 178 years. People kept crossing it the whole time. You will run along it.')
+ZAREKOU = {
+ 'cs': [
+  ('1742','Pole za vodou','Hlučín měl louky na rakouském břehu Opavy, kravařský pán pole u Mokrých Lazců. Zůstaly jim. Na seno se tak chodilo do jiného státu.','Hraniční recess 1742, přílohy s. 33–38'),
+  ('1754','Sukno do barvy','Hlučínští soukeníci si vozili sukno barvit do Rakouska. Prusko to zakázalo, ale muselo dát výjimku, než v Ratiboři vznikne vlastní barvírna.','H. Fechner 1886, s. 319'),
+  ('1763','Převozníci a hospody','Přes Odru se převáželo načerno a u přívozů rostly nové hospody. Kdo převezl neproclené zboží, přišel o přívoz a platil 100 dukátů.','Sbírka slezských nařízení 1767, č. 89 a 161'),
+  ('1763','Na pouť přes hranici','Prusko zakázalo poutě za hranici. Už potřetí za šest let. Zákaz, který se musí opakovat, říká jediné: chodilo se dál.','Sbírka slezských nařízení 1767, č. 124'),
+  ('1771','Na trh do Opavy','Hlučínští hrnčíři směli na trh v Opavě nerušeně. Nejbližší velké město zůstalo jejich, i když leželo v cizině.','H. Fechner 1886, s. 496–497'),
+  ('1784','Hrnce za tři krejcary','Hlučínští hrnčíři prodávali v Rakousku za clo tři krejcary. Když roku 1793 chtěli na pruské trhy hrnčíři z Bohumína, Hlučínští nebyli proti.','H. Fechner 1886, s. 550'),
+ ],
+ 'pl': [
+  ('1742','Pola za wodą','Hulczyn miał łąki na austriackim brzegu Opawy, pan Krawarza pola koło Mokrych Lazców. Zostały przy nich. Po siano chodziło się więc do innego państwa.','Reces graniczny 1742, załączniki s. 33–38'),
+  ('1754','Sukno do farbowania','Hulczyńscy sukiennicy wozili sukno do farbowania do Austrii. Prusy tego zakazały, ale musiały zrobić wyjątek, dopóki w Raciborzu nie powstanie własna farbiarnia.','H. Fechner 1886, s. 319'),
+  ('1763','Przewoźnicy i karczmy','Przez Odrę przewożono na czarno, a przy przewozach wyrastały nowe karczmy. Kto przewiózł nieoclony towar, tracił prawo przewozu i płacił 100 dukatów.','Zbiór śląskich rozporządzeń 1767, nr 89 i 161'),
+  ('1763','Na pielgrzymkę przez granicę','Prusy zakazały pielgrzymek za granicę. Już po raz trzeci w ciągu sześciu lat. Zakaz, który trzeba powtarzać, mówi jedno: chodzono dalej.','Zbiór śląskich rozporządzeń 1767, nr 124'),
+  ('1771','Na targ do Opawy','Hulczyńscy garncarze mogli bez przeszkód jeździć na targ do Opawy. Najbliższe duże miasto pozostało ich miastem, choć leżało za granicą.','H. Fechner 1886, s. 496–497'),
+  ('1784','Garnki za trzy krajcary','Hulczyńscy garncarze sprzedawali w Austrii za cło trzech krajcarów. Gdy w 1793 roku na pruskie targi chcieli garncarze z Bogumina, hulczyńscy nie mieli nic przeciwko.','H. Fechner 1886, s. 550'),
+ ],
+ 'en': [
+  ('1742','Fields across the water','Hlučín had meadows on the Austrian bank of the Opava, the lord of Kravaře had fields near Mokré Lazce. They kept them. So people went haymaking in another state.','Border recess 1742, appendices pp. 33–38'),
+  ('1754','Cloth to be dyed','The clothmakers of Hlučín took their cloth to Austria to be dyed. Prussia banned it, but had to grant an exception until a dye-works was set up in Ratibor.','H. Fechner 1886, p. 319'),
+  ('1763','Ferrymen and taverns','Goods were ferried across the Oder illegally and new taverns sprang up at the crossings. Whoever carried goods without paying duty lost the ferry right and paid 100 ducats.','Collection of Silesian ordinances 1767, nos. 89 and 161'),
+  ('1763','On pilgrimage across the border','Prussia banned pilgrimages abroad. For the third time in six years. A ban that has to be repeated says one thing: people kept going.','Collection of Silesian ordinances 1767, no. 124'),
+  ('1771','To the market in Opava','The potters of Hlučín were free to attend the market in Opava. The nearest big town remained theirs, even though it lay abroad.','H. Fechner 1886, pp. 496–497'),
+  ('1784','Pots for three kreuzers','The potters of Hlučín sold in Austria for a duty of three kreuzers. When potters from Bohumín wanted to enter Prussian markets in 1793, the Hlučín potters did not object.','H. Fechner 1886, p. 550'),
+ ],
+}
