@@ -347,9 +347,9 @@ T['pl'].update(ceduleCap='Zachowana tabliczka austriacka M·T·R·I·H·B·R (Ar
 T['en'].update(ceduleCap='The surviving Austrian plate M·T·R·I·H·B·R (Provincial Archives in Opava, Royal Office Opava, inv. no. 1298)')
 
 # Vložená kapitola „Hlučínští za řekou“ (26. 12. 2026): rozklikávací příběhy o životě přes hranici po roce 1742.
-T['cs'].update(zrEy='Život na hranici', zrH='Hlučínští za řekou', zrLead='Hranice na Opavě rozdělila dva státy. Lidi tak docela ne: pole, trhy i poutě zůstaly na druhém břehu.', zrHint='Šest krátkých příběhů z pramenů. Otevři si, který chceš.', zrEnd='Hranice tu stála 178 let. Lidé přes ni chodili celou dobu. Ty ji poběžíš podél.')
-T['pl'].update(zrEy='Życie na granicy', zrH='Hulczynianie za rzeką', zrLead='Granica na Opawie rozdzieliła dwa państwa. Ludzi nie do końca: pola, targi i pielgrzymki zostały na drugim brzegu.', zrHint='Sześć krótkich historii ze źródeł. Otwórz tę, którą chcesz.', zrEnd='Granica stała tu 178 lat. Ludzie chodzili przez nią przez cały ten czas. Ty pobiegniesz wzdłuż niej.')
-T['en'].update(zrEy='Life on the border', zrH='The Hlučín folk across the river', zrLead='The border on the Opava river divided two states. The people, not quite: fields, markets and pilgrimages stayed on the other bank.', zrHint='Six short stories from the sources. Open the one you like.', zrEnd='The border stood here for 178 years. People kept crossing it the whole time. You will run along it.')
+T['cs'].update(zrEy='Život na hranici', zrH='Hlučínští za řekou', zrLead='Hranice na Opavě rozdělila dva státy. Lidi tak docela ne: pole, trhy i poutě zůstaly na druhém břehu.', zrHint='Šest krátkých příběhů z pramenů. Otevři si, který chceš.', zrEnd='Hranice tu stála 178 let. Lidé přes ni chodili celou dobu. Překročíš ji i ty.')
+T['pl'].update(zrEy='Życie na granicy', zrH='Hulczynianie za rzeką', zrLead='Granica na Opawie rozdzieliła dwa państwa. Ludzi nie do końca: pola, targi i pielgrzymki zostały na drugim brzegu.', zrHint='Sześć krótkich historii ze źródeł. Otwórz tę, którą chcesz.', zrEnd='Granica stała tu 178 lat. Ludzie chodzili przez nią przez cały ten czas. Przekroczysz ją i ty.')
+T['en'].update(zrEy='Life on the border', zrH='The Hlučín folk across the river', zrLead='The border on the Opava river divided two states. The people, not quite: fields, markets and pilgrimages stayed on the other bank.', zrHint='Six short stories from the sources. Open the one you like.', zrEnd='The border stood here for 178 years. People kept crossing it the whole time. You will cross it too.')
 ZAREKOU = {
  'cs': [
   ('1742','Pole za vodou','Hlučín měl louky na rakouském břehu Opavy, kravařský pán pole u Mokrých Lazců. Zůstaly jim. Na seno se tak chodilo do jiného státu.','Hraniční recess 1742, přílohy s. 33–38'),
@@ -376,3 +376,8 @@ ZAREKOU = {
   ('1784','Pots for three kreuzers','The potters of Hlučín sold in Austria for a duty of three kreuzers. When potters from Bohumín wanted to enter Prussian markets in 1793, the Hlučín potters did not object.','H. Fechner 1886, p. 550'),
  ],
 }
+
+# Kapitola I sbalená pod tlačítko (26. 12. 2026): vidět zůstává nadpis, úvod, pruhy a závěr.
+T['cs'].update(k1more='Číst celý příběh', k1less='Skrýt příběh')
+T['pl'].update(k1more='Czytaj całą historię', k1less='Zwiń historię')
+T['en'].update(k1more='Read the whole story', k1less='Hide the story')
