@@ -313,20 +313,29 @@ a{color:#e0c27a}a:hover{color:#f3dca3}
 <div class="wrap" style="padding-top:88px;padding-bottom:88px">
 <p style="margin:0;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:#7a5a2a">{{t.k4ey}}</p>
 <h2 class="goth" style="margin:8px 0 36px;font-size:64px;line-height:1">{{t.k4h}}</h2>
-<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:28px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:28px;align-items:{{nusAlign}}">
 <article style="background:#1f1b17;color:#efe3c6;border-radius:6px;padding:36px;display:flex;flex-direction:column;gap:16px">
 <div style="display:flex;align-items:center;gap:18px">
 <div style="position:relative;flex:none"><img src="/_blob/5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e" alt="Carl Gottlob von Nüßler" style="display:block;width:112px;height:140px;object-fit:cover;border-radius:50%;border:3px solid #c9a24a"><img src="/_blob/bbb8964a52d42c01ea25a84643a46152" alt="" style="position:absolute;right:-10px;bottom:-6px;width:46px;height:46px;border-radius:50%;background:#efe3c6;padding:3px;box-sizing:border-box"></div>
 <div><p style="margin:0;font-size:16px;letter-spacing:.15em;text-transform:uppercase;color:#bfb8a6">{{t.forP}}</p><h3 class="goth" style="margin:2px 0 0;font-size:38px;line-height:1.05">Carl Gottlob von Nüßler</h3></div>
 </div>
 <p style="margin:0;font-size:20px;line-height:1.5">{{t.nusText}}</p>
+<p style="margin:0;font-size:20px;line-height:1.5">{{t.nusRod}}</p>
 <dl style="margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:19px">
 <dt style="color:#bfb8a6">{{t.vek}}</dt><dd style="margin:0">{{t.nusVek}}</dd>
 <dt style="color:#bfb8a6">{{t.diety}}</dt><dd style="margin:0">{{t.nusDiety}}</dd>
 <dt style="color:#bfb8a6">{{t.vsedle}}</dt><dd style="margin:0">{{t.nusSedlo}}</dd>
 <dt style="color:#bfb8a6">{{t.odmena}}</dt><dd style="margin:0">{{t.nusOdm}}</dd>
 </dl>
-<blockquote style="margin:4px 0 0;padding:14px 18px;border-left:3px solid #c9a24a;background:rgba(255,255,255,.04);font-size:19px;line-height:1.5"><p style="margin:0">{{t.nusKing}}</p><p style="margin:8px 0 0;font-style:italic;color:#bfb8a6">„mit der letzterhaltenen Zulage vergnügt sein“ – {{t.nusKingTr}}</p><p style="margin:8px 0 0;font-size:15px;color:#a8977a"><a href="https://www.deutsche-biographie.de/gnd119323222.html#adbcontent" target="_blank" rel="noopener" style="color:inherit">{{t.nusKingSrc}}</a></p></blockquote>
+<blockquote style="margin:4px 0 0;padding:14px 18px;border-left:3px solid #c9a24a;background:rgba(255,255,255,.04);font-size:19px;line-height:1.5"><p style="margin:0">{{t.nusKing}}</p><p style="margin:8px 0 0;font-style:italic;color:#bfb8a6">„mit der letzterhaltenen Zulage vergnügt sein“ – {{t.nusKingTr}}</p><p style="margin:8px 0 0;font-size:15px;color:#a8977a"><a href="https://www.deutsche-biographie.de/gnd119323222.html#adbcontent" target="_blank" rel="noopener" style="color:inherit">{{t.nusKingSrc}}</a> · <a href="https://archive.org/details/10069874bsb" target="_blank" rel="noopener" style="color:inherit">{{t.nusKingSrc2}}</a></p></blockquote>
+<sc-if value="{{nusClosed}}"><p style="margin:0"><button class="chip" onClick="{{nusToggle}}" aria-expanded="false" style="border:1px solid #c9a24a;background:transparent;color:#efe3c6;font-size:18px">{{t.nusMoreBtn}} +</button></p></sc-if>
+<sc-if value="{{nusOpen}}">
+<div id="nusler-vice" style="display:flex;flex-direction:column;gap:14px;border-top:1px solid #3a3025;padding-top:18px">
+<sc-for list="{{t.nusMore}}" as="m" hint-placeholder-count="5"><div><p class="goth" style="margin:0;font-size:25px;line-height:1.15;color:#f3dca3">{{m.h}}</p><p style="margin:4px 0 0;font-size:18px;line-height:1.5">{{m.p}}</p></div></sc-for>
+<p style="margin:0;font-size:15px;color:#a8977a">{{t.nusMoreSrc}}</p>
+<p style="margin:0"><button class="chip" onClick="{{nusToggle}}" aria-expanded="true" style="border:1px solid #c9a24a;background:transparent;color:#efe3c6;font-size:18px">{{t.nusLessBtn}} −</button></p>
+</div>
+</sc-if>
 <p style="margin:0;font-size:14px;color:#8f8068">{{t.nusPortrait}}</p>
 </article>
 <article style="background:#7d1f19;color:#fbeee0;border-radius:6px;padding:36px;display:flex;flex-direction:column;gap:16px">
@@ -607,7 +616,7 @@ __MAPSVG__
 var I18N = __I18N__;
 var LIVE_URL = 'https://eshop.bkludgerovice.cz/registrace/prajzske-kilo-2027/strany';
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { lang: 'cs', side: '', step: 0, pil: 3, qi: 0, score: 0, part: 0, name: '', seed: 7, viewer: false, live: null, zr: -1, k1: false }; }
+  constructor(p) { super(p); this.state = { lang: 'cs', side: '', step: 0, pil: 3, qi: 0, score: 0, part: 0, name: '', seed: 7, viewer: false, live: null, zr: -1, k1: false, nus: false }; }
   componentDidMount() { this.bindViewer(); var self = this; this.loadLive(); if (!this._tick) this._tick = setInterval(function () { var c = self.countdown(); ['d','h','m','s'].forEach(function (k) { document.querySelectorAll('[data-cd="' + k + '"]').forEach(function (e) { e.textContent = c[k]; }); }); }, 1000); }
   loadLive() {
     var self = this; if (this._liveAt && Date.now() - this._liveAt < 55000) return; this._liveAt = Date.now();
@@ -750,7 +759,7 @@ class Component extends DCLogic {
       sideLine: side === '' ? t.sideNone : isP ? t.sideP : t.sideR,
       chipP: chip(isP, '#e8e2d0', '#1a140d'), chipR: chip(isR, '#b3261e', '#fff'),
       pickP: function () { if (self.state.side !== 'prusko') self.stampSound(); self.setState({ side: 'prusko' }); }, pickR: function () { if (self.state.side !== 'rakousko') self.stampSound(); self.setState({ side: 'rakousko' }); },
-      cd: this.countdown(), jak: D.jak, k1open: st.k1, k1closed: !st.k1, k1exp: st.k1 ? 'true' : 'false', k1toggle: function () { var was = self.state.k1; self.setState({ k1: !was }); if (was) { var e = document.getElementById('proc'); if (e && e.scrollIntoView) e.scrollIntoView(); } }, zarekou: zarekouV,
+      cd: this.countdown(), jak: D.jak, k1open: st.k1, k1closed: !st.k1, k1exp: st.k1 ? 'true' : 'false', k1toggle: function () { var was = self.state.k1; self.setState({ k1: !was }); if (was) { var e = document.getElementById('proc'); if (e && e.scrollIntoView) e.scrollIntoView(); } }, zarekou: zarekouV, nusOpen: st.nus, nusAlign: st.nus ? 'start' : 'stretch', nusClosed: !st.nus, nusToggle: function () { var was = self.state.nus; self.setState({ nus: !was }); if (was) { var e = document.getElementById('komisari'); if (e && e.scrollIntoView) e.scrollIntoView(); } },
       saveDecree: function () { self.saveDecree({ ey: isP ? t.decEyP : t.decEyR, h: t.decH, p1: isP ? t.decP1P : t.decP1R, p2: isP ? t.decP2P : t.decP2R, name: nm || '_______________', sign: isP ? t.decSignP : t.decSignR, date: t.decDate, accent: isP ? '#1a1a1a' : '#a32a22', seal: isP ? '/_blob/bbb8964a52d42c01ea25a84643a46152' : '/_blob/ebd70665c0f8c265e58b6094d2f7155f' }); },
       viewerOn: st.viewer, openViewer: function () { self._errText = t.mapErr; self.setState({ viewer: true }); }, closeViewer: function () { self.setState({ viewer: false }); },
       decOn: isP || isR, decEy: isP ? t.decEyP : t.decEyR, decP1: isP ? t.decP1P : t.decP1R, decP2: isP ? t.decP2P : t.decP2R, decSign: isP ? t.decSignP : t.decSignR,
