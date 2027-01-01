@@ -406,3 +406,48 @@ JAK = {
   ('4','The sides face off','The side with the faster median wins, so every runner counts.','Rules','#strana'),
  ],
 }
+
+# Nüßler podle Büschinga (Beyträge I, 1783) a Bennewitze (1996)
+def _n(*a): return [dict(h=h,p=p) for h,p in a]
+T['cs'].update(
+ nusRod='Jeho rod pocházel z Čech. Praděd stál na straně, která prohrála Bílou horu, a zaplatil za to životem. Rodina musela uprchnout.',
+ nusOdm='žádné povýšení, jen dalších 200 tolarů k dosavadním 200',
+ nusKing='Vytyčil králi hranici a požádal o místo ve finanční správě. V únoru 1743 mu Fridrich II. odepsal, ať je rád za to, co má:',
+ nusKingSrc2='celý dopis: A. F. Büsching, Beyträge I (1783), s. 368',
+ nusPortrait='Podobizna není dobová. Pochází z knihy H. Joachima z roku 1873, tedy 97 let po Nüßlerově smrti (převzato z J. Bennewitz, Eine preussische Karriere, 1996). Portrét z jeho doby se zatím nenašel.',
+ nusMoreBtn='Více o Nüßlerovi', nusLessBtn='Méně o Nüßlerovi',
+ nusMore=_n(
+  ('Bílá hora','Praděd byl plukovník a přívrženec „zimního krále“ Fridricha Falckého. Buď na Bílé hoře padl, nebo ho popravili. Syn uprchl do Slezska a pak do Horní Lužice a rod se vzdal svého českého jména. Jaké bylo, nevíme: rodinné papíry shořely roku 1709 v Zaháni.'),
+  ('Led','V zimě 1741/42 objížděl jinou plánovanou hranici, u řeky Nisy. Prolomil se pod ním led a spadl po pás do vody. Dnu si z toho odnesl na celý život. Na podzim 1742 už jel vytyčovat hranici k nám.'),
+  ('Mapa pro krále','Koncem února 1743 poslal králi velkou mapu nové hranice a těšil se na pochvalu. Kdosi ale před králem prohlásil, že udělal velkou chybu, když Opavě a Krnovu nechal pole na pruské straně řeky. Nüßler se musel písemně hájit. Král pak vzkázal, že je s obhajobou zcela spokojen.'),
+  ('Říjen 1760','Za sedmileté války mu nepřátelská vojska vyplenila statek ve Weißensee u Berlína. Büsching píše o Rusech a kozácích, Bennewitz i o Rakušanech. Přišel o majetek i o většinu svých papírů.'),
+  ('„Vždyť byl člověk“','Büsching, který ho znal, o něm roku 1783 napsal, že žádný rodilý Prus nesmýšlel a nejednal vlastenečtěji než tento cizinec, a přesto se za padesát let služby nedočkal odměny. A dodal: „Neměl také chyby? Ovšemže, vždyť byl člověk.“')),
+ nusMoreSrc='Prameny: A. F. Büsching, Beyträge zu der Lebensgeschichte denkwürdiger Personen I, Halle 1783, s. 239–416; J. Bennewitz, Eine preussische Karriere, Weißensee 1996.')
+T['pl'].update(
+ nusRod='Jego ród pochodził z Czech. Pradziad stał po stronie, która przegrała bitwę na Białej Górze, i zapłacił za to życiem. Rodzina musiała uciekać.',
+ nusOdm='żadnego awansu, tylko kolejne 200 talarów do dotychczasowych 200',
+ nusKing='Wytyczył królowi granicę i poprosił o posadę w zarządzie finansów. W lutym 1743 roku Fryderyk II odpisał mu, by cieszył się tym, co ma:',
+ nusKingSrc2='cały list: A. F. Büsching, Beyträge I (1783), s. 368',
+ nusPortrait='Portret nie pochodzi z epoki. Pochodzi z książki H. Joachima z 1873 roku, wydanej 97 lat po śmierci Nüßlera (za: J. Bennewitz, Eine preussische Karriere, 1996). Portretu z jego czasów dotąd nie odnaleziono.',
+ nusMoreBtn='Więcej o Nüßlerze', nusLessBtn='Mniej o Nüßlerze',
+ nusMore=_n(
+  ('Biała Góra','Pradziad był pułkownikiem i stronnikiem „króla zimowego” Fryderyka V. Albo poległ na Białej Górze, albo został stracony. Syn uciekł na Śląsk, a potem na Górne Łużyce, a ród porzucił swoje czeskie nazwisko. Nie wiemy, jak brzmiało: rodzinne papiery spłonęły w 1709 roku w Żaganiu.'),
+  ('Lód','Zimą 1741/42 objeżdżał inną planowaną granicę, nad Nysą. Załamał się pod nim lód i wpadł po pas do wody. Dna moczanowa została mu na całe życie. Jesienią 1742 roku ruszył wytyczać granicę u nas.'),
+  ('Mapa dla króla','Pod koniec lutego 1743 roku posłał królowi wielką mapę nowej granicy i liczył na pochwałę. Ktoś jednak oświadczył przy królu, że popełnił wielki błąd, zostawiając Opawie i Karniowowi pola po pruskiej stronie rzeki. Nüßler musiał bronić się na piśmie. Król przekazał potem, że jest z tej obrony w pełni zadowolony.'),
+  ('Październik 1760','W czasie wojny siedmioletniej wrogie wojska splądrowały jego majątek w Weißensee pod Berlinem. Büsching pisze o Rosjanach i Kozakach, Bennewitz także o Austriakach. Stracił dobytek i większość swoich papierów.'),
+  ('„Był przecież człowiekiem”','Büsching, który go znał, napisał o nim w 1783 roku, że żaden rodowity Prusak nie myślał i nie działał bardziej patriotycznie niż ten cudzoziemiec, a mimo to przez pięćdziesiąt lat służby nie doczekał się nagrody. I dodał: „Czy nie miał też wad? Oczywiście, był przecież człowiekiem”.')),
+ nusMoreSrc='Źródła: A. F. Büsching, Beyträge zu der Lebensgeschichte denkwürdiger Personen I, Halle 1783, s. 239–416; J. Bennewitz, Eine preussische Karriere, Weißensee 1996.')
+T['en'].update(
+ nusRod='His family came from Bohemia. His great-grandfather stood on the side that lost the Battle of White Mountain and paid for it with his life. The family had to flee.',
+ nusOdm='no promotion, only another 200 thalers on top of his existing 200',
+ nusKing='He marked out the border for his king and asked for a post in the finance administration. In February 1743 Frederick II wrote back that he should be glad of what he had:',
+ nusKingSrc2='full letter: A. F. Büsching, Beyträge I (1783), p. 368',
+ nusPortrait='This likeness is not from his lifetime. It comes from a book by H. Joachim of 1873, published 97 years after Nüßler’s death (reproduced from J. Bennewitz, Eine preussische Karriere, 1996). No portrait from his own time has been found so far.',
+ nusMoreBtn='More about Nüßler', nusLessBtn='Less about Nüßler',
+ nusMore=_n(
+  ('White Mountain','His great-grandfather was a colonel and a follower of the “Winter King”, Frederick of the Palatinate. He either fell at White Mountain or was executed. His son fled to Silesia and then to Upper Lusatia, and the family gave up its Czech name. We do not know what it was: the family papers burned in Sagan in 1709.'),
+  ('Ice','In the winter of 1741/42 he was riding another planned border, along the river Neisse. The ice broke beneath him and he fell waist-deep into the water. It left him with gout for life. In the autumn of 1742 he set out to mark the border here.'),
+  ('A map for the king','At the end of February 1743 he sent the king a large map of the new border and looked forward to praise. But someone declared in front of the king that he had made a great mistake by leaving Troppau and Jägerndorf their fields on the Prussian side of the river. Nüßler had to defend himself in writing. The king then let him know he was entirely satisfied with the defence.'),
+  ('October 1760','During the Seven Years’ War enemy troops plundered his estate at Weißensee near Berlin. Büsching writes of Russians and Cossacks, Bennewitz of Austrians as well. He lost his belongings and most of his papers.'),
+  ('“He was, after all, a man”','Büsching, who knew him, wrote in 1783 that no native-born Prussian had thought or acted more patriotically than this foreigner, and yet fifty years of service went unrewarded. He added: “Did he not have faults too? Of course, for he was a man.”')),
+ nusMoreSrc='Sources: A. F. Büsching, Beyträge zu der Lebensgeschichte denkwürdiger Personen I, Halle 1783, pp. 239–416; J. Bennewitz, Eine preussische Karriere, Weißensee 1996.')
